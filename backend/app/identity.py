@@ -26,6 +26,8 @@ async def call(action, body):
                 raise HTTPException(400, 'Choose a stronger passphrase with at least 12 characters.')
             if code == 'EMAIL_EXISTS':
                 raise HTTPException(409, 'If this email already has an account, sign in or reset its password.')
+            if code in ('UNAUTHORIZED_DOMAIN', 'INVALID_CONTINUE_URI', 'MISSING_CONTINUE_URI'):
+                raise HTTPException(503, 'The email-link return address is not approved in Firebase. Use the live Medibot website, or ask the operator to configure its authorized domain.')
             raise HTTPException(503, 'The identity service could not complete this request. Check its configuration or try later.')
         return data
     except HTTPException:

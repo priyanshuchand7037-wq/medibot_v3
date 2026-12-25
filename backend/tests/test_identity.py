@@ -37,3 +37,13 @@ def test_provider_errors_are_redacted(monkeypatch,status,code,expected):
     provider(monkeypatch,[(status,{'error':{'message':code+': SYNTHETIC_PRIVATE_DIAGNOSTIC'}})])
     with pytest.raises(HTTPException) as error:asyncio.run(identity.call('signInWithPassword',{}))
     assert error.value.status_code==expected and 'SYNTHETIC_PRIVATE_DIAGNOSTIC' not in error.value.detail
+
+
+@pytest.mark.parametrize('code',['UNAUTHORIZED_DOMAIN','INVALID_CONTINUE_URI','MISSING_CONTINUE_URI'])
+def test_email_return_domain_errors_have_actionable_safe_message(monkeypatch,code):
+    provider(monkeypatch,[(400,{'error':{'message':code+' : SYNTHETIC_PRIVATE_DIAGNOSTIC'}})])
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(identity.call('sendOobCode',{}))
+    assert error.value.status_code==503
+    assert 'return address is not approved' in error.value.detail
+    assert 'SYNTHETIC_PRIVATE_DIAGNOSTIC' not in error.value.detail
