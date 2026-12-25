@@ -69,7 +69,7 @@ main { max-width: 1216px; padding: 34px 28px 20px; }
 .chat-empty .suggestions button { display: flex; align-items: flex-start; gap: 11px; text-align: left; border: 1px solid #dfe9e9; background: #fcfefe; padding: 17px 15px; border-radius: 11px; color: #234f58; min-height: 91px; font-size: 13px; line-height: 1.5; }
 .chat-empty .suggestions button > svg:first-child { margin-top: 3px; color: #238579; }
 .chat-empty .suggestions button > svg:last-child { margin: auto 0 auto auto; width: 14px; color: #6d8b8b; }
-.chat-empty .suggestions button span { display: flex; flex-direction: column; gap: 7px; }
+.chat-empty .suggestions button span { display: flex; flex: 1; flex-direction: column; gap: 7px; text-align: left; }
 .chat-empty .suggestions button small { color: #526f73; font-size: 10px; font-weight: 400; }
 .chat-empty .suggestions button:hover { background: #f0f8f5; border-color: #88b8ae; box-shadow: 0 3px 12px #2476650a; }
 .composer-area { background: #fff; border-top: 1px solid #e3eeee; padding: 20px 26px 14px; }

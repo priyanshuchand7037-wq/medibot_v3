@@ -744,9 +744,9 @@ export default function App() {
                   <div className="workspace-toolbar">
                     <span>
                       <span className="status-dot" />
-                      {health?.chat_ai
-                        ? "AI explanations"
-                        : "AI service unavailable · source reading"}
+                      {health
+                        ? health.chat_ai ? "AI explanations" : "AI service unavailable · source reading"
+                        : status.startsWith('Service unavailable') ? 'Connection unavailable' : 'Connecting…'}
                     </span>
                     <button
                       className="text-button"
@@ -1082,7 +1082,7 @@ export default function App() {
               {page === "skin" && (
                 <div className="flow-grid">
                   <section className="workspace flow-main">
-                    {!health?.vision_ai && (
+                    {health && !health.vision_ai && (
                       <div className="service-notice">
                         <CircleHelp size={21} />
                         <div>
