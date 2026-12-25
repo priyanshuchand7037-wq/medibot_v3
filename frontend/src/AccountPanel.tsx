@@ -56,12 +56,12 @@ export default function AccountPanel({onUser,onOpen,onDeleted,onReady,revision}:
     });
   };
   const signout=()=>perform(async()=>{await request('/auth/logout',{});setCsrfToken(null);updateUser(null);setItems([]);setOpen(false);});
-  const title=mode==='history'?'Your conversations':mode==='account'?'Your account':mode==='register'?'A space of your own':mode==='forgot'?'Reset your password':mode==='verify'?'Verify your email':mode==='reset'?'Choose a new password':'Welcome back';
+  const title=mode==='history'?'Your conversations':mode==='account'?'Your account':mode==='register'?'Create your account':mode==='forgot'?'Reset your password':mode==='verify'?'Verify your email':mode==='reset'?'Choose a new password':'Welcome back';
   return <>
     {user&&<button className="account-trigger history-trigger" aria-label="Open saved history" onClick={()=>{changeMode('history');setOpen(true);}}><History size={18}/><span>History</span></button>}
     <button className="account-trigger" aria-label={user?'Open account':'Sign in or create account'} onClick={()=>{changeMode(user?'account':'login');setOpen(true);}}><UserRound size={18}/><span>{user?'Account':'Sign in'}</span></button>
     <dialog className="account-dialog" ref={dialog} aria-labelledby="account-title" onCancel={e=>{e.preventDefault();if(!busy)setOpen(false);}} onClick={e=>{if(e.target===e.currentTarget&&!busy){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)setOpen(false);}}}>
-      <div className="account-dialog-top"><span><ShieldCheck size={16}/>Personal & private</span><button className="facility-close" aria-label="Close account dialog" disabled={busy} onClick={()=>setOpen(false)}><X size={20}/></button></div>
+      <div className="account-dialog-top"><span><ShieldCheck size={16}/>Medibot account</span><button className="facility-close" aria-label="Close account dialog" disabled={busy} onClick={()=>setOpen(false)}><X size={20}/></button></div>
       <div className="account-content">
         <div className="account-heading"><span className="account-emblem">{mode==='history'?<History size={26}/>:<UserRound size={26}/>}</span><h2 id="account-title">{title}</h2></div>
         {available===false?<div className="account-unavailable"><h3>Accounts aren't connected yet</h3><p>Guest chat is available. Account storage and email verification need to be configured before you can sign in or save history.</p><button className="button primary" onClick={()=>setOpen(false)}>Continue as guest</button></div>:<>
@@ -86,7 +86,7 @@ export default function AccountPanel({onUser,onOpen,onDeleted,onReady,revision}:
             <div className="history-list">{items.map(item=><article key={item.id}><button className="history-open" disabled={busy} onClick={()=>perform(async()=>{const r=await request<{messages:SavedMessage[]}>('/history/'+item.id);onOpen(item.id,r.messages);setOpen(false);})}><strong>{item.title}</strong><span>{new Date(item.updated_at).toLocaleDateString()}</span></button><button className="history-delete" aria-label={'Delete conversation '+item.title} disabled={busy} onClick={()=>setConfirmDelete(item.id)}><Trash2 size={16}/></button>{confirmDelete===item.id&&<div className="history-confirm"><span>Delete this conversation?</span><button onClick={()=>perform(async()=>{await request('/history/'+item.id+'/delete',{});onDeleted(item.id);await loadHistory();setConfirmDelete(null);})}>Delete</button><button onClick={()=>setConfirmDelete(null)}>Cancel</button></div>}</article>)}</div>
             {!!items.length&&<div className="account-danger">{confirmDelete==='all'?<div className="history-confirm"><span>Delete all saved chats permanently?</span><button disabled={busy} onClick={()=>perform(async()=>{await request('/history/delete-all',{});onDeleted();await loadHistory();setConfirmDelete(null);})}>Delete all</button><button onClick={()=>setConfirmDelete(null)}>Cancel</button></div>:<button className="text-button" onClick={()=>setConfirmDelete('all')}>Delete all history</button>}</div>}
           </>:<>
-            <p className="account-intro">{mode==='register'?'Create an account to keep your conversations together. Verify your email before signing in.':mode==='forgot'?'We’ll email you a secure link. The response is the same whether an account exists or not.':mode==='verify'?'Confirm the email link to finish verification. You will then be able to sign in.':mode==='reset'?'Use a unique passphrase with at least 12 characters.':'Sign in to access your private conversations. You can also continue using guest chat.'}</p>
+            <p className="account-intro">{mode==='register'?'Save your conversations. Verify your email to get started.':mode==='forgot'?'Enter your email to request a reset link.':mode==='verify'?'Confirm your email to continue.':mode==='reset'?'Choose a unique passphrase of at least 12 characters.':'Sign in to your saved conversations.'}</p>
             <form className="account-form" onSubmit={submit}>
               {mode==='register'&&<label>Display name<input value={name} onChange={e=>setName(e.target.value)} required minLength={1} maxLength={80} autoComplete="name"/></label>}
               {['login','register','forgot'].includes(mode)&&<label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required maxLength={254} autoComplete="email" inputMode="email"/></label>}
@@ -98,7 +98,7 @@ export default function AccountPanel({onUser,onOpen,onDeleted,onReady,revision}:
             {mode!=='login'&&<button className="text-button" onClick={()=>changeMode('login')}><ChevronLeft size={15}/>Back to sign in</button>}
           </>}
         </>}
-        <p className="account-privacy"><a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a> · <a href="/terms.html" target="_blank" rel="noopener noreferrer">Terms</a> · No reports or photos stored</p>
+        <p className="account-privacy"><ShieldCheck size={13}/><span>Reports and photos aren’t saved. <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a> · <a href="/terms.html" target="_blank" rel="noopener noreferrer">Terms</a></span></p>
       </div>
     </dialog>
   </>;

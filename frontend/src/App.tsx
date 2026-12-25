@@ -10,6 +10,7 @@ import {
   CircleHelp,
   FileText,
   Heart,
+  HeartPulse,
   ImagePlus,
   Languages,
   LoaderCircle,
@@ -430,7 +431,7 @@ export default function App() {
     </div>
   );
   const consentBox = <div className="ai-inline-privacy">
-    {!consent && <p className="small-muted" id="ai-sharing-note">Sending with AI shares your question/recent chat, photo or reviewed report values and relevant MedlinePlus/book excerpts with Groq.</p>}
+    {!consent && <p className="small-muted" id="ai-sharing-note">Sending with AI shares your question/recent chat, photo or reviewed values and source excerpts with Groq.</p>}
     <button className="text-button ai-settings-link" onClick={() => setShowPrivacy(true)}>Privacy & AI settings</button>
   </div>;
   return (
@@ -506,14 +507,17 @@ export default function App() {
             >
               <Menu />
             </button>
-            <span className="header-crumb">Your space for health clarity</span>
+            <a className="medical-brand" href="#" onClick={e=>{e.preventDefault();go('chat');}} aria-label="Medibot home">
+              <span className="medical-brand-icon"><HeartPulse size={25}/></span>
+              <span>medibot<span className="medical-brand-caption">HEALTH, EXPLAINED</span></span>
+            </a>
           </div>
           <div className="top-actions">
             <AccountPanel onUser={setAccount} onReady={setAuthReady} revision={historyRevision}
               onOpen={(id,messages)=>{setPage('chat');setConversationId(id);setChat(messages);setError('');}}
               onDeleted={(id)=>{if(!id||id===conversationId){setChat([]);setConversationId(null);}setHistoryRevision(r=>r+1);}}/>
             <span className="ai-badge">
-              <Sparkles size={13} /> AI health assistant
+              <span className="status-dot" /> AI health assistant
             </span>
             <label className="language-switch">
               <Languages size={16} />
@@ -727,16 +731,16 @@ export default function App() {
                 </h1>
                 <p>
                   {page === "chat"
-                    ? "Ask a question in your own words. We’ll help you find a little clarity."
+                    ? "Health information, made clear."
                     : page === "report"
-                      ? "Your report, with you in control. Check every value before we explain it."
+                      ? "Upload. Review your values. Understand your results."
                       : page === "skin"
-                        ? "A photo can add context. It cannot confirm a diagnosis."
-                        : "Find a place to ask your questions in person."}
+                        ? "Understand a visible concern with a photo and a little context."
+                        : "Explore clinics and hospitals near you."}
                 </p>
               </div>
               {page === "chat" && (
-                <div className="workspace chat-workspace">
+                <div className={`workspace chat-workspace ${!chat.length ? 'is-empty' : ''}`}>
                   <div className="workspace-toolbar">
                     <span>
                       <span className="status-dot" />
@@ -759,22 +763,21 @@ export default function App() {
                     {!chat.length ? (
                       <div className="chat-empty">
                         <span className="empty-icon">
-                          <MessageCircle size={29} />
+                          <HeartPulse size={34} strokeWidth={1.5}/>
                         </span>
-                        <h2>What would you like to understand?</h2>
-                        <p>
-                          You don’t need the right medical words.
-                          <br />A simple question is enough to begin.
-                        </p>
+                        <span className="chat-welcome-label">YOUR AI HEALTH COMPANION</span>
+                        <h2>A clearer picture of your health.</h2>
+                        <p>Ask in your own words. Start with a question below.</p>
                         <div className="suggestions">
                           {[
-                            "What is anemia?",
-                            "What is diabetes?",
-                            "Why do we get a fever?",
-                          ].map((q) => (
-                            <button onClick={() => ask(q)} key={q}>
-                              {q}
-                              <ArrowRight size={14} />
+                            {question:"What is anemia?",label:"Understand a condition",icon:HeartPulse},
+                            {question:"What is diabetes?",label:"Learn about blood sugar",icon:Activity},
+                            {question:"Why do we get a fever?",label:"Explore a symptom",icon:CircleHelp},
+                          ].map(({question:q,label,icon:Icon}) => (
+                            <button onClick={() => ask(q)} key={q} aria-label={q}>
+                              <Icon size={20} strokeWidth={1.6}/>
+                              <span><small>{label}</small>{q}</span>
+                              <ArrowRight size={15} />
                             </button>
                           ))}
                         </div>
@@ -799,9 +802,7 @@ export default function App() {
                     )}
                     {busy && (
                       <div className="loading" role="status">
-                        <LoaderCircle className="spin" size={19} /> Finding a
-                        little clarity… The free server may need a minute to
-                        wake up.
+                        <LoaderCircle className="spin" size={19} /> Preparing your answer… The first response may take a minute.
                       </div>
                     )}
                     <div ref={bottom} />
@@ -1066,22 +1067,14 @@ export default function App() {
                     <span className="panel-icon">
                       <ShieldCheck size={24} />
                     </span>
-                    <h3>Understanding, before conclusions.</h3>
-                    <p>
-                      We compare numbers with the ranges printed on your report
-                      using code. We don’t guess missing units or ranges.
-                    </p>
+                    <h3>Before you upload</h3>
                     <ul>
                       <li>Cover your name and identifying details.</li>
-                      <li>Digital PDFs can be read without external AI.</li>
-                      <li>
-                        Photos need a configured vision service and your
-                        permission.
-                      </li>
-                      <li>An abnormal number doesn’t prove a disease.</li>
+                      <li>Use a clear photo or the original PDF.</li>
+                      <li>Check extracted values against your report.</li>
                     </ul>
                     <p className="small-muted">
-                      No X-rays. No diagnosis. No stored reports.
+                      Compared against your report’s printed ranges. An abnormal value alone is not a diagnosis. Reports aren’t saved.
                     </p>
                   </aside>
                 </div>
@@ -1097,9 +1090,7 @@ export default function App() {
                             Photo analysis is currently unavailable
                           </strong>
                           <p>
-                            A free vision model and backend API key must be
-                            configured. You can preview a photo here, but no
-                            analysis will be invented.
+                            Please try again later. You can still read the general information below.
                           </p>
                         </div>
                       </div>
@@ -1127,11 +1118,11 @@ export default function App() {
                       }
                       onClick={analyzeSkin}
                     >
-                      <ImagePlus size={17} /> Request a cautious description with AI
+                      <ImagePlus size={17} /> Explain photo with AI
                     </button>
                     {skinResult && answerCard(skinResult, skinLanguage)}
                     <div className="divider" />
-                    <h3>General information, while you wait</h3>
+                    <h3>Related information</h3>
                     <div className="suggestions">
                       <button onClick={() => ask("What are burns?")}>
                         Read about burns <ArrowRight size={14} />
@@ -1145,15 +1136,12 @@ export default function App() {
                     <span className="panel-icon">
                       <Heart size={24} />
                     </span>
-                    <h3>Some things need a person.</h3>
+                    <h3>A photo is one part of the picture</h3>
                     <p>
-                      If you are seriously unwell, have trouble breathing, or
-                      are worried about a serious injury, seek urgent human
-                      care. Do not wait for photo analysis.
+                      Photos cannot confirm a diagnosis. Lighting and image quality can affect the description.
                     </p>
                     <p>
-                      Photos cannot show everything. Lighting and skin tone can
-                      affect what an AI sees.
+                      Seriously unwell or concerned about an injury? Seek human care rather than waiting for an AI response.
                     </p>
                     <button className="text-button" onClick={() => go("care")}>
                       Find human care <ArrowRight size={16} />
@@ -1202,7 +1190,7 @@ export default function App() {
             <div>
               <Activity size={15} />
               <span>
-                AI assistant, not a doctor. For understanding, not diagnosis.
+                AI health information · Not a doctor
               </span>
             </div>
             <span title={status} className="connection">
@@ -1212,8 +1200,7 @@ export default function App() {
                 : status}
             </span>
             <p>
-              Source: MedlinePlus, National Library of Medicine. No affiliation
-              or endorsement.
+              MedlinePlus · National Library of Medicine. No affiliation or endorsement.
             </p>
           </footer>
         </main>

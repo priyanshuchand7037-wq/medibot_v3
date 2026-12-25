@@ -7,6 +7,7 @@ import "@fontsource/dm-sans/600.css";
 import "@fontsource/noto-sans-devanagari/400.css";
 import "@fontsource/noto-sans-devanagari/500.css";
 import "./styles.css";
+import "./medical-theme.css";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />

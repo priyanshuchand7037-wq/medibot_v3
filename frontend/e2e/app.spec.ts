@@ -184,7 +184,7 @@ test("detailed AI stays enabled across reloads and all AI tabs", async ({page}, 
   await page.getByRole("navigation",{name:"Main tabs"}).getByRole("button",{name:"Photo Analysis"}).click();
   await page.locator("#upload").setInputFiles(path.resolve("../backend/tests/fixtures/synthetic-image.png"));
   await page.getByLabel("What have you noticed?").fill("Synthetic photo test, no personal symptoms.");
-  await page.getByRole("button",{name:"Request a cautious description"}).click();
+  await page.getByRole("button",{name:"Explain photo with AI"}).click();
   await expect(page.getByRole("heading",{name:"Synthetic photo explanation"})).toBeVisible();
   expect(prompts).toBe(0);
   await page.getByRole("button",{name:"Privacy & AI settings",exact:true}).click();

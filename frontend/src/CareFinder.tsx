@@ -127,8 +127,8 @@ export default function CareFinder() {
       <div className="care-search-heading">
         <MapPin />
         <div>
-          <h2>Find your next step</h2>
-          <p>Search places nearby, then choose where to go.</p>
+          <h2>Nearby clinics & hospitals</h2>
+          <p>Search by concern and location.</p>
         </div>
       </div>
       <label className="field-label" htmlFor="care-problem">
