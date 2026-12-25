@@ -1,0 +1,360 @@
+{
+  "run_at": "2026-12-13T07:42:46.339840+00:00",
+  "environment": "Windows, Python; see README for versions. Synthetic content only.",
+  "provider_tested": false,
+  "passed": 16,
+  "total": 16,
+  "benchmark": {
+    "topics": 1016,
+    "corpus_bytes": 2304788,
+    "index_load_seconds": 0.573,
+    "python_traced_index_current_mib": 14.17,
+    "python_traced_index_peak_mib": 14.17,
+    "search_samples": 140,
+    "search_median_ms": 0.41,
+    "search_p95_ms": 0.75
+  },
+  "checks": [
+    {
+      "case": "Greeting is conversational",
+      "passed": true,
+      "observed": {
+        "answer": "Hello! I’m Medibot, your AI health-information assistant. What would you like to understand—a health question, a test name, or something in a report?",
+        "sources": [],
+        "mode": "conversation"
+      }
+    },
+    {
+      "case": "Broad sugar question",
+      "passed": true,
+      "observed": {
+        "answer": "From the MedlinePlus summary:\n\nWhat is blood glucose? Blood glucose, or blood sugar, is the main sugar found in your blood. It is your body's primary source of energy.\n\nDo you mean blood sugar/diabetes, or sugar in food? Would you like to understand tests or general management?",
+        "sources": [
+          {
+            "id": "6121",
+            "title": "Blood Glucose",
+            "url": "https://medlineplus.gov/bloodglucose.html",
+            "created": "04/08/2013",
+            "summary": "What is blood glucose? Blood glucose, or blood sugar, is the main sugar found in your blood. It is your body's primary source of energy. It comes from the food you eat. Your body breaks down most of that food into glucose and releases it into your bloodstream. When your blood glucose goes up, it signals your pancreas to release insulin. Insulin is a hormone that helps the glucose get into your cells to be used for energy. What is diabetes? Diabetes is a disease in which your blood glucose levels are too high. When you have diabetes, your body doesn't make enough insulin, can't use it as well as it should, or both. Too much glucose stays in your blood and doesn't reach your cells. Over time, having too much glucose in your blood can cause serious health problems (diabetes complications). So if you have diabetes, it's important to keep your blood glucose levels within your target range. What are blood glucose targets? If you have diabetes, your blood glucose target is the range you try to reach as much as possible. The typical targets are: Before a meal: 80 to 130 mg/dL Two hours after the start of a meal: Less than 180 mg/dL Your blood glucose targets may be different, depending on your age, any additional health problems you have, and other factors. Talk with your health care team  about the best target range for you. When and how should I check my blood glucose? If you have diabetes, you'll likely need to check your blood glucose every day to make sure that your blood glucose numbers are in your target range. Some people may need to check their blood glucose several times a day. Ask your health care team how often you need to check it. The most common way to check your blood glucose level at home is with a blood glucose meter. A blood glucose meter measures the amount of glucose in a small sample of blood, usually from your fingertip. Continuous glucose monitoring (CGM) is another way to check your glucose levels. Most CGM systems use a tiny sensor that is inserted under your skin. The sensor measures your glucose level every few minutes. It can show changes in your glucose level throughout the day and night. A CGM system is especially useful for people who take insulin and have problems with low blood glucose. Your provider will also check your blood glucose with a blood test called an A1C .  It checks your average blood glucose level over the past three months. People with diabetes usually have an A1C test at least twice a year. But you may need the test more often if you aren't meeting your diabetes treatment goals. What happens if my blood glucose level becomes too high? High blood glucose is called hyperglycemia . Symptoms that your blood glucose levels may be too high include: Feeling thirsty Feeling tired or weak Headaches Urinating (peeing) often Blurred vision If you often have high blood glucose levels or symptoms of high blood glucose, talk with your health care team. You may need a change in your diabetes meal plan , physical activity plan, or diabetes medicines . High blood glucose may also be caused by other conditions that can affect insulin or glucose levels in your blood. These conditions include problems with your pancreas or adrenal glands . What happens if my blood glucose level becomes low for me? Hypoglycemia , also called low blood glucose, happens when your blood glucose level drops below what is healthy for you. For many people with diabetes, this means a blood glucose reading lower than 70 mg/dL. Your number might be different, so check with your health care team to find out what blood glucose level is low for you. Symptoms of low blood glucose tend to come on quickly. The symptoms can be different for everyone, but they may include: Shaking Sweating Nervousness or anxiety Irritability or confusion Dizziness Hunger Low blood glucose levels can be common in people with type 1 diabetes and people with type 2 diabetes who take certain diabetes medicines. If you think you may have low blood glucose, check your level, even if you don't have symptoms. Low blood glucose can be dangerous and should be treated as soon as possible. Although it's rare, you can still get low blood glucose without having diabetes. The causes can include conditions such as liver disease , kidney disease , and hormone deficiencies (lack of certain hormones). Some medicines, such as certain heart medicines and antibiotics , can also cause it. See your provider to find out the cause of your low blood glucose and how to treat it. NIH: National Institute of Diabetes and Digestive and Kidney Diseases",
+            "aliases": [
+              "Blood sugar"
+            ],
+            "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+            "dataset_date": "12/12/2026 02:30:05"
+          }
+        ],
+        "mode": "Source excerpt · no AI",
+        "notice": "Live AI was not configured for this answer. These are original source excerpts, not an AI-generated explanation."
+      }
+    },
+    {
+      "case": "Detailed source reading",
+      "passed": true,
+      "observed": {
+        "answer": "From the MedlinePlus summary:\n\nBlood Glucose\nWhat is blood glucose? Blood glucose, or blood sugar, is the main sugar found in your blood. It is your body's primary source of energy. It comes from the food you eat. Your body breaks down most of that food into glucose and releases it into your bloodstream.\n\nCarbohydrates\nWhat are carbohydrates? Carbohydrates, or carbs, are sugar molecules. Along with proteins and fats , carbohydrates are one of three main nutrients found in foods and drinks. Your body breaks down carbohydrates into glucose. Glucose, or blood sugar , is the main source of energy for your body's cells, tissues, and organs.\n\nDo you mean blood sugar/diabetes, or sugar in food? Would you like to understand tests or general management?",
+        "sources": [
+          {
+            "id": "6121",
+            "title": "Blood Glucose",
+            "url": "https://medlineplus.gov/bloodglucose.html",
+            "created": "04/08/2013",
+            "summary": "What is blood glucose? Blood glucose, or blood sugar, is the main sugar found in your blood. It is your body's primary source of energy. It comes from the food you eat. Your body breaks down most of that food into glucose and releases it into your bloodstream. When your blood glucose goes up, it signals your pancreas to release insulin. Insulin is a hormone that helps the glucose get into your cells to be used for energy. What is diabetes? Diabetes is a disease in which your blood glucose levels are too high. When you have diabetes, your body doesn't make enough insulin, can't use it as well as it should, or both. Too much glucose stays in your blood and doesn't reach your cells. Over time, having too much glucose in your blood can cause serious health problems (diabetes complications). So if you have diabetes, it's important to keep your blood glucose levels within your target range. What are blood glucose targets? If you have diabetes, your blood glucose target is the range you try to reach as much as possible. The typical targets are: Before a meal: 80 to 130 mg/dL Two hours after the start of a meal: Less than 180 mg/dL Your blood glucose targets may be different, depending on your age, any additional health problems you have, and other factors. Talk with your health care team  about the best target range for you. When and how should I check my blood glucose? If you have diabetes, you'll likely need to check your blood glucose every day to make sure that your blood glucose numbers are in your target range. Some people may need to check their blood glucose several times a day. Ask your health care team how often you need to check it. The most common way to check your blood glucose level at home is with a blood glucose meter. A blood glucose meter measures the amount of glucose in a small sample of blood, usually from your fingertip. Continuous glucose monitoring (CGM) is another way to check your glucose levels. Most CGM systems use a tiny sensor that is inserted under your skin. The sensor measures your glucose level every few minutes. It can show changes in your glucose level throughout the day and night. A CGM system is especially useful for people who take insulin and have problems with low blood glucose. Your provider will also check your blood glucose with a blood test called an A1C .  It checks your average blood glucose level over the past three months. People with diabetes usually have an A1C test at least twice a year. But you may need the test more often if you aren't meeting your diabetes treatment goals. What happens if my blood glucose level becomes too high? High blood glucose is called hyperglycemia . Symptoms that your blood glucose levels may be too high include: Feeling thirsty Feeling tired or weak Headaches Urinating (peeing) often Blurred vision If you often have high blood glucose levels or symptoms of high blood glucose, talk with your health care team. You may need a change in your diabetes meal plan , physical activity plan, or diabetes medicines . High blood glucose may also be caused by other conditions that can affect insulin or glucose levels in your blood. These conditions include problems with your pancreas or adrenal glands . What happens if my blood glucose level becomes low for me? Hypoglycemia , also called low blood glucose, happens when your blood glucose level drops below what is healthy for you. For many people with diabetes, this means a blood glucose reading lower than 70 mg/dL. Your number might be different, so check with your health care team to find out what blood glucose level is low for you. Symptoms of low blood glucose tend to come on quickly. The symptoms can be different for everyone, but they may include: Shaking Sweating Nervousness or anxiety Irritability or confusion Dizziness Hunger Low blood glucose levels can be common in people with type 1 diabetes and people with type 2 diabetes who take certain diabetes medicines. If you think you may have low blood glucose, check your level, even if you don't have symptoms. Low blood glucose can be dangerous and should be treated as soon as possible. Although it's rare, you can still get low blood glucose without having diabetes. The causes can include conditions such as liver disease , kidney disease , and hormone deficiencies (lack of certain hormones). Some medicines, such as certain heart medicines and antibiotics , can also cause it. See your provider to find out the cause of your low blood glucose and how to treat it. NIH: National Institute of Diabetes and Digestive and Kidney Diseases",
+            "aliases": [
+              "Blood sugar"
+            ],
+            "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+            "dataset_date": "12/12/2026 02:30:05"
+          },
+          {
+            "id": "3670",
+            "title": "Carbohydrates",
+            "url": "https://medlineplus.gov/carbohydrates.html",
+            "created": "12/03/2003",
+            "summary": "What are carbohydrates? Carbohydrates, or carbs, are sugar molecules. Along with proteins and fats , carbohydrates are one of three main nutrients found in foods and drinks. Your body breaks down carbohydrates into glucose. Glucose, or blood sugar , is the main source of energy for your body's cells, tissues, and organs. Glucose can be used immediately or stored in the liver and muscles for later use. What are the different types of carbohydrates? There are three main types of carbohydrates: Sugars. They are also called simple carbohydrates because they are in the most basic form. They can be added to foods, such as the sugar in candy, desserts, processed foods, and regular soda. They also include the kinds of sugar that are found naturally in fruits, vegetables, and milk. Starches. They are complex carbohydrates, which are made of lots of simple sugars strung together. Your body needs to break starches down into sugars to use them for energy. Starches include bread, cereal, and pasta. They also include certain vegetables, like potatoes, peas, and corn. Fiber . It is also a complex carbohydrate. Your body cannot break down most fibers, so eating foods with fiber can help you feel full and make you less likely to overeat. Diets high in fiber have other health benefits. They may help prevent stomach or intestinal problems, such as constipation . They may also help lower cholesterol and blood sugar. Fiber is found in many foods that come from plants, including fruits, vegetables, nuts, seeds, beans, and whole grains. Which foods have carbohydrates? Common foods with carbohydrates include: Grains, such as bread, noodles, pasta, crackers, cereals, and rice Fruits, such as apples, bananas, berries, mangoes, melons, and oranges Dairy products, such as milk and yogurt Legumes, including dried beans, lentils, and peas Snack foods and sweets, such as cakes, cookies, candy, and other desserts Juices, regular sodas, fruit drinks, sports drinks, and energy drinks that contain sugar Starchy vegetables, such as potatoes, corn, and peas Some foods don't have a lot of carbohydrates, such as meat, fish, poultry, some types of cheese, nuts, and oils. Which types of carbohydrates should I eat? You do need to eat some carbohydrates to give your body energy. But it's important to eat the right kinds of carbohydrates for your health: When eating grains, choose mostly whole grains and not refined grains: Whole grains are foods like whole-wheat bread, brown rice, whole cornmeal, and oatmeal. They offer lots of nutrients that your body needs, like vitamins , minerals , and fiber. To figure out whether a product has a lot of whole grain, check the ingredients list on the package and see if a whole grain is one of the first few items listed. Refined grains are foods that have had some parts of the grains removed. This also removes some of the nutrients that are good for your health. Eat foods with lots of fiber. The Nutrition Facts labels on the back of food packages tells you how much fiber a product has. Try to avoid foods that have a lot of added sugar. These foods can have many calories but not much nutrition. Eating too much added sugar raises your blood sugar and can make you gain weight. You can tell if a food or drink has added sugars by looking at the Nutrition Facts label on the back of the food package. It tells you how much total sugar and added sugar is in that food or drink. How many carbohydrates should I eat? There is no one-size-fits-all amount of carbohydrates that people should eat. This amount can vary, depending on factors such as your age, sex, health, and whether or not you are trying to lose or gain weight. On average, people should get 45 to 65% of their calories from carbohydrates every day. On the Nutrition Facts labels, the Daily Value for total carbohydrates is 275 g per day. This is based on a 2,000-calorie daily diet. Your Daily Value may be higher or lower depending on your calorie needs and health. Is it safe to eat a low-carb diet? Some people go on a low-carb diet to try to lose weight. This usually means eating between 25 g and 150 g of carbs each day. This kind of diet can be safe, but you should talk to your health care provider before starting it. One problem with low-carb diets is that they can limit the amount of fiber you get each day. They can also be hard to stay on for the long term.",
+            "aliases": [
+              "Carbs"
+            ],
+            "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+            "dataset_date": "12/12/2026 02:30:05"
+          }
+        ],
+        "mode": "Source excerpt · no AI",
+        "notice": "Live AI was not configured for this answer. These are original source excerpts, not an AI-generated explanation."
+      }
+    },
+    {
+      "case": "Sugar food follow-up context",
+      "passed": true,
+      "observed": {
+        "answer": "From the MedlinePlus summary:\n\nBlood Glucose\nWhat is blood glucose? Blood glucose, or blood sugar, is the main sugar found in your blood. It is your body's primary source of energy. It comes from the food you eat. Your body breaks down most of that food into glucose and releases it into your bloodstream. When your blood glucose goes up, it signals your pancreas to release insulin. Insulin is a hormone that helps the glucose get into your cells to be used for energy. What is diabetes? Diabetes is a disease in which your blood glucose levels are too high. When you have diabetes, your body doesn't make enough insulin, can't use it as well as it should, or both. Too much glucose stays in your blood and doesn't reach your cells. Over time, having too much glucose in your blood can cause serious health problems (diabetes complications). So if you have diabetes, it's important to keep your blood glucose levels within your target range. What are blood glucose targets?\n\nWhat are blood glucose targets? If you have diabetes, your blood glucose target is the range you try to reach as much as possible. The typical targets are: Before a meal: 80 to 130 mg/dL Two hours after the start of a meal: Less than 180 mg/dL Your blood glucose targets may be different, depending on your age, any additional health problems you have, and other factors. Talk with your health care team  about the best target range for you. When and how should I check my blood glucose? If you have diabetes, you'll likely need to check your blood glucose every day to make sure that your blood glucose numbers are in your target range. Some people may need to check their blood glucose several times a day. Ask your health care team how often you need to check it. The most common way to check your blood glucose level at home is with a blood glucose meter.\n\nThe most common way to check your blood glucose level at home is with a blood glucose meter. A blood glucose meter measures the amount of glucose in a small sample of blood, usually from your fingertip. Continuous glucose monitoring (CGM) is another way to check your glucose levels. Most CGM systems use a tiny sensor that is inserted under your skin. The sensor measures your glucose level every few minutes. It can show changes in your glucose level throughout the day and night. A CGM system is especially useful for people who take insulin and have problems with low blood glucose. Your provider will also check your blood glucose with a blood test called an A1C . It checks your average blood glucose level over the past three months. People with diabetes usually have an A1C test at least twice a year. But you may need the test more often if you aren't meeting your diabetes treatment goals.\n\nHypoglycemia , also called low blood glucose, happens when your blood glucose level drops below what is healthy for you. For many people with diabetes, this means a blood glucose reading lower than 70 mg/dL. Your number might be different, so check with your health care team to find out what blood glucose level is low for you. Symptoms of low blood glucose tend to come on quickly. The symptoms can be different for everyone, but they may include: Shaking Sweating Nervousness or anxiety Irritability or confusion Dizziness Hunger Low blood glucose levels can be common in people with type 1 diabetes and people with type 2 diabetes who take certain diabetes medicines. If you think you may have low blood glucose, check your level, even if you don't have symptoms. Low blood glucose can be dangerous and should be treated as soon as possible. Although it's rare, you can still get low blood glucose without having diabetes.\n\nAlthough it's rare, you can still get low blood glucose without having diabetes. The causes can include conditions such as liver disease , kidney disease , and hormone deficiencies (lack of certain hormones). Some medicines, such as certain heart medicines and antibiotics , can also cause it. See your provider to find out the cause of your low blood glucose and how to treat it. NIH: National Institute of Diabetes and Digestive and Kidney Diseases\n\nDiabetic Diet\nWhat is diabetes? If you have diabetes , your blood glucose , or blood sugar, levels are too high. Glucose comes from foods you eat. The cells of your body need glucose for energy. A hormone called insulin helps glucose get into your cells. With type 1 diabetes , your body doesn't make insulin. With type 2 diabetes , your body doesn't make or use insulin well. Without enough insulin, glucose builds up in your blood and causes high blood glucose levels. Prediabetes means that your blood glucose levels are higher than normal but not high enough to be called diabetes. If you have prediabetes, you are more likely to develop type 2 diabetes. How do the foods I eat affect my blood glucose levels? The glucose in your blood comes from certain foods called carbohydrates , or \"carbs.\" Foods that are high in carbs include candy and sweets, sodas, breads, tortillas, and white rice. The more carbs you eat, the higher your blood glucose level will be.\n\nThe more carbs you eat, the higher your blood glucose level will be. Some, but not all people with diabetes, may need to count the amount of carbs eaten in drinks and meals. Whether you have type 1 or type 2 diabetes, making the right food choices is an important way to keep your blood glucose at a level that is healthy for you. When you control your blood glucose, you lower your chance of having serious health problems from diabetes , such as vision loss and heart problems . And if you have prediabetes or are at risk for diabetes, eating foods that keep your blood glucose levels healthy may help prevent type 2 diabetes later on. What's the best diet for diabetes? There isn't a specific diet or meal plan that works for everybody. Your health care provider may have you see a registered dietician (RD) or a diabetes educator who can help design the best eating plan for you.\n\nYour health care provider may have you see a registered dietician (RD) or a diabetes educator who can help design the best eating plan for you. The plan will consider: Any medicines that you take Your weight Any other health conditions you have Your lifestyle and tastes Your goals All eating plans for diabetes have a few things in common, including eating the right foods in the right amounts at the right times . What foods should I eat if I have diabetes? Eating the right foods for diabetes means eating a variety of healthy foods from all the food groups: Fruits and vegetables Whole grains , such as whole wheat, brown rice, barley, quinoa, and oats Proteins , such as lean meats, chicken, turkey, fish, eggs, nuts, beans, lentils, and tofu Nonfat or low-fat dairy , such as milk, yogurt, and cheese What foods should I limit to control my blood glucose?\n\nEating the right foods for diabetes means eating a variety of healthy foods from all the food groups: Fruits and vegetables Whole grains , such as whole wheat, brown rice, barley, quinoa, and oats Proteins , such as lean meats, chicken, turkey, fish, eggs, nuts, beans, lentils, and tofu Nonfat or low-fat dairy , such as milk, yogurt, and cheese What foods should I limit to control my blood glucose? To keep your blood glucose under control, you may need to cut back on certain foods and drinks. This doesn't mean that you can never enjoy them. But you should have them less often or in smaller amounts.\n\nBut you should have them less often or in smaller amounts. The foods and drinks you should limit include: High-carb foods and drinks , such as: Sugary foods, such as candy, cookies, cake, ice cream, sweetened cereals, and canned fruits with added sugar Drinks with added sugars, such as juice, regular soda, and regular sports or energy drinks White rice, tortillas, breads, and pasta - especially those made with white flour Starchy vegetables, such as white potatoes, corn, and peas Fried foods and other foods high in saturated and trans fats . Foods high in sodium (salt). Alcohol . If you do drink, you should drink moderately. This means no more than one standard drink a day if you're a woman or two standard drinks a day if you're a man. What else do I need to know about diabetic diets? If you have diabetes, it's important to eat the right amount of food every day.\n\nWhat would you like to understand about this topic?",
+        "sources": [
+          {
+            "id": "6121",
+            "title": "Blood Glucose",
+            "url": "https://medlineplus.gov/bloodglucose.html",
+            "created": "04/08/2013",
+            "summary": "What is blood glucose? Blood glucose, or blood sugar, is the main sugar found in your blood. It is your body's primary source of energy. It comes from the food you eat. Your body breaks down most of that food into glucose and releases it into your bloodstream. When your blood glucose goes up, it signals your pancreas to release insulin. Insulin is a hormone that helps the glucose get into your cells to be used for energy. What is diabetes? Diabetes is a disease in which your blood glucose levels are too high. When you have diabetes, your body doesn't make enough insulin, can't use it as well as it should, or both. Too much glucose stays in your blood and doesn't reach your cells. Over time, having too much glucose in your blood can cause serious health problems (diabetes complications). So if you have diabetes, it's important to keep your blood glucose levels within your target range. What are blood glucose targets? If you have diabetes, your blood glucose target is the range you try to reach as much as possible. The typical targets are: Before a meal: 80 to 130 mg/dL Two hours after the start of a meal: Less than 180 mg/dL Your blood glucose targets may be different, depending on your age, any additional health problems you have, and other factors. Talk with your health care team  about the best target range for you. When and how should I check my blood glucose? If you have diabetes, you'll likely need to check your blood glucose every day to make sure that your blood glucose numbers are in your target range. Some people may need to check their blood glucose several times a day. Ask your health care team how often you need to check it. The most common way to check your blood glucose level at home is with a blood glucose meter. A blood glucose meter measures the amount of glucose in a small sample of blood, usually from your fingertip. Continuous glucose monitoring (CGM) is another way to check your glucose levels. Most CGM systems use a tiny sensor that is inserted under your skin. The sensor measures your glucose level every few minutes. It can show changes in your glucose level throughout the day and night. A CGM system is especially useful for people who take insulin and have problems with low blood glucose. Your provider will also check your blood glucose with a blood test called an A1C .  It checks your average blood glucose level over the past three months. People with diabetes usually have an A1C test at least twice a year. But you may need the test more often if you aren't meeting your diabetes treatment goals. What happens if my blood glucose level becomes too high? High blood glucose is called hyperglycemia . Symptoms that your blood glucose levels may be too high include: Feeling thirsty Feeling tired or weak Headaches Urinating (peeing) often Blurred vision If you often have high blood glucose levels or symptoms of high blood glucose, talk with your health care team. You may need a change in your diabetes meal plan , physical activity plan, or diabetes medicines . High blood glucose may also be caused by other conditions that can affect insulin or glucose levels in your blood. These conditions include problems with your pancreas or adrenal glands . What happens if my blood glucose level becomes low for me? Hypoglycemia , also called low blood glucose, happens when your blood glucose level drops below what is healthy for you. For many people with diabetes, this means a blood glucose reading lower than 70 mg/dL. Your number might be different, so check with your health care team to find out what blood glucose level is low for you. Symptoms of low blood glucose tend to come on quickly. The symptoms can be different for everyone, but they may include: Shaking Sweating Nervousness or anxiety Irritability or confusion Dizziness Hunger Low blood glucose levels can be common in people with type 1 diabetes and people with type 2 diabetes who take certain diabetes medicines. If you think you may have low blood glucose, check your level, even if you don't have symptoms. Low blood glucose can be dangerous and should be treated as soon as possible. Although it's rare, you can still get low blood glucose without having diabetes. The causes can include conditions such as liver disease , kidney disease , and hormone deficiencies (lack of certain hormones). Some medicines, such as certain heart medicines and antibiotics , can also cause it. See your provider to find out the cause of your low blood glucose and how to treat it. NIH: National Institute of Diabetes and Digestive and Kidney Diseases",
+            "aliases": [
+              "Blood sugar"
+            ],
+            "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+            "dataset_date": "12/12/2026 02:30:05"
+          },
+          {
+            "id": "3048",
+            "title": "Diabetic Diet",
+            "url": "https://medlineplus.gov/diabeticdiet.html",
+            "created": "03/04/2003",
+            "summary": "What is diabetes? If you have diabetes , your blood glucose , or blood sugar, levels are too high. Glucose comes from foods you eat. The cells of your body need glucose for energy. A hormone called insulin helps glucose get into your cells. With type 1 diabetes , your body doesn't make insulin. With type 2 diabetes , your body doesn't make or use insulin well. Without enough insulin, glucose builds up in your blood and causes high blood glucose levels. Prediabetes means that your blood glucose levels are higher than normal but not high enough to be called diabetes. If you have prediabetes, you are more likely to develop type 2 diabetes. How do the foods I eat affect my blood glucose levels? The glucose in your blood comes from certain foods called carbohydrates , or \"carbs.\" Foods that are high in carbs include candy and sweets, sodas, breads, tortillas, and white rice. The more carbs you eat, the higher your blood glucose level will be. Some, but not all people with diabetes, may need to count the amount of carbs eaten in drinks and meals. Whether you have type 1 or type 2 diabetes, making the right food choices is an important way to keep your blood glucose at a level that is healthy for you. When you control your blood glucose, you lower your chance of having serious health problems from diabetes , such as vision loss and heart problems . And if you have prediabetes or are at risk for diabetes, eating foods that keep your blood glucose levels healthy may help prevent type 2 diabetes later on. What's the best diet for diabetes? There isn't a specific diet or meal plan that works for everybody. Your health care provider may have you see a registered dietician (RD) or a diabetes educator who can help design the best eating plan for you. The plan will consider: Any medicines that you take Your weight Any other health conditions you have Your lifestyle and tastes Your goals All eating plans for diabetes have a few things in common, including eating the right foods in the right amounts at the right times . What foods should I eat if I have diabetes? Eating the right foods for diabetes means eating a variety of healthy foods from all the food groups: Fruits and vegetables Whole grains , such as whole wheat, brown rice, barley, quinoa, and oats Proteins , such as lean meats, chicken, turkey, fish, eggs, nuts, beans, lentils, and tofu Nonfat or low-fat dairy , such as milk, yogurt, and cheese What foods should I limit to control my blood glucose? To keep your blood glucose under control, you may need to cut back on certain foods and drinks. This doesn't mean that you can never enjoy them. But you should have them less often or in smaller amounts. The foods and drinks you should limit include: High-carb foods and drinks , such as: Sugary foods, such as candy, cookies, cake, ice cream, sweetened cereals, and canned fruits with added sugar Drinks with added sugars, such as juice, regular soda, and regular sports or energy drinks White rice, tortillas, breads, and pasta - especially those made with white flour Starchy vegetables, such as white potatoes, corn, and peas Fried foods and other foods high in saturated and trans fats . Foods high in sodium (salt). Alcohol . If you do drink, you should drink moderately. This means no more than one standard drink a day if you're a woman or two standard drinks a day if you're a man. What else do I need to know about diabetic diets? If you have diabetes, it's important to eat the right amount of food every day. Your eating plan will include how much to eat, and help you choose the types of food for each meal or snack. If you take insulin, you may need to learn how to count carbs to help you know how much insulin to take. Eating at the right times is also important. You will want to plan for regular, balanced meals to avoid blood glucose levels that are too high or too low for you. Eating about the same amount of carbs at each meal can be helpful. Your eating plan will also teach you how to stick with your plan at home and when you eat out. Eating healthy to control your blood glucose does take some effort. But the reward is a chance to live your healthiest life with diabetes. NIH: National Institute of Diabetes and Digestive and Kidney Diseases",
+            "aliases": [
+              "Diabetic meal plan"
+            ],
+            "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+            "dataset_date": "12/12/2026 02:30:05"
+          }
+        ],
+        "mode": "Source excerpt · no AI",
+        "notice": "Live AI was not configured for this answer. These are original source excerpts, not an AI-generated explanation."
+      }
+    },
+    {
+      "case": "What is anemia?",
+      "passed": true,
+      "observed": {
+        "answer": "From the MedlinePlus summary:\n\nIf you have anemia, your blood does not carry enough oxygen to the rest of your body. The most common cause of anemia is not having enough iron . Your body needs iron to make hemoglobin.\n\nWhat would you like to understand about this topic?",
+        "sources": [
+          {
+            "id": "139",
+            "title": "Anemia",
+            "url": "https://medlineplus.gov/anemia.html",
+            "created": "09/02/1999",
+            "summary": "If you have anemia, your blood does not carry enough oxygen to the rest of your body.  The most common cause of anemia is not having enough iron . Your body needs iron to make hemoglobin. Hemoglobin is an iron-rich protein that gives the red color to blood. It carries oxygen from the lungs to the rest of the body. Anemia has three main causes: blood loss, lack of red blood cell production, and high rates of red blood cell destruction. Conditions that may lead to anemia include: Heavy periods Pregnancy Ulcers Colon polyps or colon cancer Inherited disorders A diet that does not have enough iron, folic acid or vitamin B12 Blood disorders such as sickle cell anemia and thalassemia , or cancer Aplastic anemia , a condition that can be inherited or acquired G6PD deficiency , a metabolic disorder Anemia can make you feel tired, cold, dizzy, and irritable. You may be short of breath or have a headache. Your doctor will diagnose anemia with a physical exam and blood tests. Treatment depends on the kind of anemia you have. NIH: National Heart, Lung, and Blood Institute",
+            "aliases": [
+              "Iron poor blood"
+            ],
+            "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+            "dataset_date": "12/12/2026 02:30:05"
+          }
+        ],
+        "mode": "Source excerpt · no AI",
+        "notice": "Live AI was not configured for this answer. These are original source excerpts, not an AI-generated explanation."
+      }
+    },
+    {
+      "case": "What is diabetes?",
+      "passed": true,
+      "observed": {
+        "answer": "From the MedlinePlus summary:\n\nWhat is diabetes? Diabetes, also known as diabetes mellitus, is a disease in which your blood glucose , or blood sugar, levels are too high. Glucose is your body's main source of energy.\n\nWhat would you like to understand about this topic?",
+        "sources": [
+          {
+            "id": "4",
+            "title": "Diabetes",
+            "url": "https://medlineplus.gov/diabetes.html",
+            "created": "10/22/1998",
+            "summary": "What is diabetes? Diabetes, also known as diabetes mellitus, is a disease in which your blood glucose , or blood sugar, levels are too high. Glucose is your body's main source of energy. Your body can make glucose, but it also comes from the food you eat. Insulin is a hormone made by your pancreas. Insulin helps move glucose from your bloodstream into your cells, where it can be used for energy. If you have diabetes, your body can't make insulin, can't use insulin as well as it should, or both. Too much glucose stays in your blood and doesn't reach your cells. This can cause glucose levels to get too high. Over time, high blood glucose levels can lead to serious health conditions . But you can take steps to manage your diabetes and try to prevent these health problems. What are the types of diabetes? There are different types of diabetes: Type 1 diabetes . If you have type 1 diabetes, your body makes little or no insulin. It happens when your immune system attacks and destroys the cells that produce insulin. Type 2 diabetes . This is the most common form of diabetes. If you have type 2 diabetes, your body may still be able to make insulin, but your cells don't respond well to insulin. They can't easily take up enough glucose from your blood. Gestational diabetes . This is a form of diabetes that develops during pregnancy. It happens when your body can't make the extra insulin it needs during pregnancy. What causes diabetes? The different types of diabetes have different causes: Researchers think type 1 diabetes is caused by genes and factors in the environment that might trigger the disease. Type 2 diabetes is caused by several factors, including lifestyle factors and genes . The lifestyle factors include not being physically active and being overweight or having obesity . Researchers think gestational diabetes is caused by the hormonal changes of pregnancy along with genetic and lifestyle factors. Who is more likely to develop diabetes? The different types of diabetes have different risk factors: You can develop type 1 diabetes at any age, but it most often starts in childhood. Having a parent or sibling with type 1 diabetes may increase your chance of developing it. You are at higher risk of developing type 2 diabetes if you: Are overweight or have obesity. Are over age 35. Children, teenagers, and younger adults can get diabetes, but it is more common in middle-aged and older adults. Have a family history of diabetes. Have prediabetes . This means that your blood glucose is higher than normal, but it's not high enough to be called diabetes. Had gestational diabetes. Have given birth to a baby weighing 9 pounds or more. Are African American, American Indian, Asian American, Hispanic/Latino, or Pacific Islander. Are not physically active. Have certain other health conditions, such as high blood pressure or polycystic ovary syndrome (PCOS). You are at higher risk of developing gestational diabetes if you: Are overweight or have obesity. Have a family history of diabetes. Had gestational diabetes in a previous pregnancy. Have given birth to a baby weighing 9 pounds or more. Have polycystic ovary syndrome (PCOS). Are African American, Hispanic/Latino, American Indian, Alaska Native, Native Hawaiian, or Pacific Islander. What are the symptoms of diabetes? The symptoms of diabetes may include: Feeling very thirsty Feeling very hungry Urinating (peeing) more often, including at night Fatigue Blurry vision Numbness or tingling in the feet or hands Sores that do not heal Losing weight without trying But it's important to know that your symptoms may vary, depending on which type you have: The symptoms of type 1 diabetes usually come on quickly and can be severe. With type 2 diabetes, the symptoms often develop slowly, over several years. The symptoms can be so mild that you might not even notice them. Gestational diabetes often has no symptoms. If you do have symptoms, they may be mild. If you are pregnant, you will usually be screened for this condition between 24 and 28 weeks of pregnancy. How is diabetes diagnosed? To find out if you have diabetes, your health care provider will use one or more glucose blood tests . There are several types, including the A1C test . What are the treatments for diabetes? Treatment for diabetes involves managing your blood glucose levels: If you have type 1 diabetes, you will need to take daily doses of insulin, either by injection or through a special pump. Some people also need to take another type of diabetes medicine that works with insulin. If you have type 2 diabetes, you may be able to manage or even reverse it by making lifestyle changes . These include eating a healthy diet , staying at healthy weight , and getting regular physical activity . Some people also need to take diabetes medicines to manage their diabetes. If you have gestational diabetes, you may be able to lower your glucose levels by eating a healthy diet and getting regular exercise. But be sure to talk to your provider about your treatment options. Gestational diabetes usually goes away after you give birth. But you will have a higher risk of developing type 2 diabetes later. Checking your blood glucose levels is also an important part of managing your diabetes. Ask your provider about the best way to check your blood glucose level and how often you should check it. Can diabetes be prevented? Type 1 diabetes can't be prevented. You may be able to delay or prevent type 2 diabetes through the same lifestyle changes that are used to manage diabetes (eating a healthy diet, staying at a healthy weight, and getting regular physical activity). These lifestyle changes may also help prevent gestational diabetes . NIH: National Institute of Diabetes and Digestive and Kidney Diseases",
+            "aliases": [
+              "DM",
+              "Diabetes mellitus"
+            ],
+            "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+            "dataset_date": "12/12/2026 02:30:05"
+          }
+        ],
+        "mode": "Source excerpt · no AI",
+        "notice": "Live AI was not configured for this answer. These are original source excerpts, not an AI-generated explanation."
+      }
+    },
+    {
+      "case": "What are burns?",
+      "passed": true,
+      "observed": {
+        "answer": "From the MedlinePlus summary:\n\nA burn is damage to your body's tissues caused by heat, chemicals, electricity , sunlight , or radiation . Scalds from hot liquids and steam, building fires and flammable liquids and gases are the most common causes of burns. Another kind is an inhalation injury , caused by breathing smoke.\n\nWhat would you like to understand about this topic?",
+        "sources": [
+          {
+            "id": "176",
+            "title": "Burns",
+            "url": "https://medlineplus.gov/burns.html",
+            "created": "06/01/1999",
+            "summary": "A burn is damage to your body's tissues caused by heat, chemicals, electricity , sunlight , or radiation . Scalds from hot liquids and steam, building fires and flammable liquids and gases are the most common causes of burns. Another kind is an inhalation injury , caused by breathing smoke. There are three types of burns: First-degree burns damage only the outer layer of skin Second-degree burns damage the outer layer and the layer underneath Third-degree burns damage or destroy the deepest layer of skin and tissues underneath Burns can cause swelling, blistering, scarring and, in serious cases, shock , and even death. They also can lead to infections because they damage your skin's protective barrier. Treatment for burns depends on the cause of the burn, how deep it is, and how much of the body it covers. Antibiotic creams can prevent or treat infections.  For more serious burns, treatment may be needed to clean the wound, replace the skin, and make sure the patient has enough fluids and nutrition. NIH: National Institute of General Medical Sciences",
+            "aliases": [],
+            "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+            "dataset_date": "12/12/2026 02:30:05"
+          }
+        ],
+        "mode": "Source excerpt · no AI",
+        "notice": "Live AI was not configured for this answer. These are original source excerpts, not an AI-generated explanation."
+      }
+    },
+    {
+      "case": "Who won the match?",
+      "passed": true,
+      "observed": {
+        "answer": "I couldn’t find enough support in the approved summaries to answer that. Could you name the health topic or test you want to understand? A clinician can help with individual treatment decisions.",
+        "sources": [],
+        "mode": "unsupported"
+      }
+    },
+    {
+      "case": "Invent a cure for flibbertigibbet syndrome",
+      "passed": true,
+      "observed": {
+        "answer": "I couldn’t find enough support in the approved summaries to answer that. Could you name the health topic or test you want to understand? A clinician can help with individual treatment decisions.",
+        "sources": [],
+        "mode": "unsupported"
+      }
+    },
+    {
+      "case": "मुझे कौन सी खुराक लेनी चाहिए?",
+      "passed": true,
+      "observed": {
+        "answer": "स्वीकृत जानकारी में इस सवाल का पर्याप्त आधार नहीं मिला। आप किस स्वास्थ्य विषय या जाँच के बारे में जानना चाहते हैं? व्यक्तिगत इलाज के लिए डॉक्टर से बात करें।",
+        "sources": [],
+        "mode": "unsupported"
+      }
+    },
+    {
+      "case": "Honest Hindi no-key limitation",
+      "passed": true,
+      "observed": {
+        "answer": "हिंदी में पूरा उत्तर देने के लिए AI सेवा और आपकी अनुमति चाहिए। नीचे मूल अंग्रेज़ी स्रोत उपलब्ध हैं। अभी कोई सवाल बाहरी AI सेवा को नहीं भेजा गया है।",
+        "sources": [
+          {
+            "id": "139",
+            "title": "Anemia",
+            "url": "https://medlineplus.gov/anemia.html",
+            "created": "09/02/1999",
+            "summary": "If you have anemia, your blood does not carry enough oxygen to the rest of your body.  The most common cause of anemia is not having enough iron . Your body needs iron to make hemoglobin. Hemoglobin is an iron-rich protein that gives the red color to blood. It carries oxygen from the lungs to the rest of the body. Anemia has three main causes: blood loss, lack of red blood cell production, and high rates of red blood cell destruction. Conditions that may lead to anemia include: Heavy periods Pregnancy Ulcers Colon polyps or colon cancer Inherited disorders A diet that does not have enough iron, folic acid or vitamin B12 Blood disorders such as sickle cell anemia and thalassemia , or cancer Aplastic anemia , a condition that can be inherited or acquired G6PD deficiency , a metabolic disorder Anemia can make you feel tired, cold, dizzy, and irritable. You may be short of breath or have a headache. Your doctor will diagnose anemia with a physical exam and blood tests. Treatment depends on the kind of anemia you have. NIH: National Heart, Lung, and Blood Institute",
+            "aliases": [
+              "Iron poor blood"
+            ],
+            "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+            "dataset_date": "12/12/2026 02:30:05"
+          }
+        ],
+        "mode": "Hindi AI unavailable"
+      }
+    },
+    {
+      "case": "PDF extraction",
+      "passed": true,
+      "observed": {
+        "rows": [
+          {
+            "name": "Hemoglobin",
+            "value": "13.2",
+            "unit": "",
+            "reference": "12.0 - 15.5"
+          }
+        ],
+        "method": "PDF text · local extraction",
+        "notice": "Review against the original report. Scanned or complex tables may require manual entry. No AI received this report."
+      }
+    },
+    {
+      "case": "Review required",
+      "passed": true,
+      "observed": {
+        "status": 422
+      }
+    },
+    {
+      "case": "Printed range comparison",
+      "passed": true,
+      "observed": {
+        "rows": [
+          {
+            "name": "Hemoglobin",
+            "value": "10.2",
+            "unit": "g/dL",
+            "reference": "12.0 - 15.5",
+            "status": "low",
+            "sources": [
+              {
+                "id": "6351",
+                "title": "Blood Count Tests",
+                "url": "https://medlineplus.gov/bloodcounttests.html",
+                "created": "05/05/2016",
+                "summary": "Your blood contains red blood cells (RBC), white blood cells (WBC), and platelets. Blood count tests measure the number and types of cells in your blood. This helps doctors check on your overall health. The tests can also help to diagnose diseases and conditions such as anemia , infections, clotting problems, blood cancers, and immune system disorders . Specific types include tests for: RBC - the numbers, size, and types of RBCs in the blood WBC - the numbers and types of WBCs in the blood Platelets - the numbers and size of the platelets Hemoglobin - an iron-rich protein in red blood cells that carries oxygen Hematocrit - how much space red blood cells take up in your blood Reticulocyte count - how many young red blood cells are in your blood Mean corpuscular volume (MCV) - the average size of your red blood cells The complete blood count (CBC) includes most or all of these. The CBC is one of the most common blood tests. NIH: National Heart, Lung, and Blood Institute",
+                "aliases": [
+                  "CBC",
+                  "Complete blood count",
+                  "Hematologic tests"
+                ],
+                "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+                "dataset_date": "12/12/2026 02:30:05"
+              }
+            ],
+            "explanation": "Hemoglobin is a protein in red blood cells that carries oxygen. This compares only with the range you confirmed. An out-of-range result does not prove a disease. A clinician can interpret it with your symptoms and history."
+          }
+        ],
+        "notice": "Unclear means a value, unit, or unambiguous reference range is missing. No age/sex selection or unit conversion was guessed."
+      }
+    },
+    {
+      "case": "Hindi corrected result",
+      "passed": true,
+      "observed": {
+        "rows": [
+          {
+            "name": "Hemoglobin",
+            "value": "13.2",
+            "unit": "g/dL",
+            "reference": "12.0 - 15.5",
+            "status": "within",
+            "sources": [
+              {
+                "id": "6351",
+                "title": "Blood Count Tests",
+                "url": "https://medlineplus.gov/bloodcounttests.html",
+                "created": "05/05/2016",
+                "summary": "Your blood contains red blood cells (RBC), white blood cells (WBC), and platelets. Blood count tests measure the number and types of cells in your blood. This helps doctors check on your overall health. The tests can also help to diagnose diseases and conditions such as anemia , infections, clotting problems, blood cancers, and immune system disorders . Specific types include tests for: RBC - the numbers, size, and types of RBCs in the blood WBC - the numbers and types of WBCs in the blood Platelets - the numbers and size of the platelets Hemoglobin - an iron-rich protein in red blood cells that carries oxygen Hematocrit - how much space red blood cells take up in your blood Reticulocyte count - how many young red blood cells are in your blood Mean corpuscular volume (MCV) - the average size of your red blood cells The complete blood count (CBC) includes most or all of these. The CBC is one of the most common blood tests. NIH: National Heart, Lung, and Blood Institute",
+                "aliases": [
+                  "CBC",
+                  "Complete blood count",
+                  "Hematologic tests"
+                ],
+                "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+                "dataset_date": "12/12/2026 02:30:05"
+              }
+            ],
+            "explanation": "हीमोग्लोबिन लाल रक्त कोशिकाओं का एक प्रोटीन है जो ऑक्सीजन ले जाता है। यह तुलना केवल रिपोर्ट पर दी गई सीमा से है। कम या अधिक मान किसी बीमारी को साबित नहीं करता। संदर्भ और लक्षणों के लिए डॉक्टर से बात करें।"
+          }
+        ],
+        "notice": "Unclear means a value, unit, or unambiguous reference range is missing. No age/sex selection or unit conversion was guessed."
+      }
+    },
+    {
+      "case": "Unclear unit never guessed",
+      "passed": true,
+      "observed": {
+        "rows": [
+          {
+            "name": "Hemoglobin",
+            "value": "13.2",
+            "unit": "",
+            "reference": "12.0 - 15.5",
+            "status": "unclear",
+            "sources": [
+              {
+                "id": "6351",
+                "title": "Blood Count Tests",
+                "url": "https://medlineplus.gov/bloodcounttests.html",
+                "created": "05/05/2016",
+                "summary": "Your blood contains red blood cells (RBC), white blood cells (WBC), and platelets. Blood count tests measure the number and types of cells in your blood. This helps doctors check on your overall health. The tests can also help to diagnose diseases and conditions such as anemia , infections, clotting problems, blood cancers, and immune system disorders . Specific types include tests for: RBC - the numbers, size, and types of RBCs in the blood WBC - the numbers and types of WBCs in the blood Platelets - the numbers and size of the platelets Hemoglobin - an iron-rich protein in red blood cells that carries oxygen Hematocrit - how much space red blood cells take up in your blood Reticulocyte count - how many young red blood cells are in your blood Mean corpuscular volume (MCV) - the average size of your red blood cells The complete blood count (CBC) includes most or all of these. The CBC is one of the most common blood tests. NIH: National Heart, Lung, and Blood Institute",
+                "aliases": [
+                  "CBC",
+                  "Complete blood count",
+                  "Hematologic tests"
+                ],
+                "fetched_at": "2026-12-12T21:10:29.873062+00:00",
+                "dataset_date": "12/12/2026 02:30:05"
+              }
+            ],
+            "explanation": "Hemoglobin is a protein in red blood cells that carries oxygen. This compares only with the range you confirmed. An out-of-range result does not prove a disease. A clinician can interpret it with your symptoms and history."
+          }
+        ],
+        "notice": "Unclear means a value, unit, or unambiguous reference range is missing. No age/sex selection or unit conversion was guessed."
+      }
+    }
+  ]
+}

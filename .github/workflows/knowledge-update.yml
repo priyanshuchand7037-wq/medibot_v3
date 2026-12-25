@@ -1,0 +1,37 @@
+name: Update approved MedlinePlus knowledge
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 10 * * 2-6"
+permissions:
+  contents: write
+concurrency:
+  group: knowledge-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r backend/requirements.txt
+      - run: python -m scripts.update_knowledge
+        working-directory: backend
+      - run: python -m scripts.make_fixtures
+        working-directory: backend
+      - run: python -m pytest -q
+        working-directory: backend
+      - name: Commit public summaries only
+        run: |
+          git config user.name "medibot-knowledge-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/data/topics.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update approved MedlinePlus summaries"
+            git push
+          fi
+      - name: Publish update summary
+        run: |
+          python -c "import json,os; d=json.load(open('backend/data/topics.json')); open(os.environ['GITHUB_STEP_SUMMARY'],'a').write(f'Topics: {len(d[\"topics\"])}; retrieved: {d[\"fetched_at\"]}; dataset: {d[\"dataset_date\"]}')"
