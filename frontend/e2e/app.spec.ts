@@ -21,6 +21,7 @@ test("care outage offers a prominent usable Maps fallback", async ({ page }) => 
 test("chat-first tabs, greeting, report correction and photo", async ({
   page,
 }, info) => {
+  await page.addInitScript(() => localStorage.setItem("medibot-ai-permission-v1", "granted"));
   page.on("dialog", d => d.accept());
   // Exercise the deterministic comparison without sending fixtures to live AI.
   await page.route("**/reports/explain", async r => {
@@ -157,13 +158,14 @@ test("detailed AI stays enabled across reloads and all AI tabs", async ({page}, 
     return r.fulfill({json:{answer:"### Synthetic photo explanation",mode:"SYNTHETIC FIXTURE",sources:[]}});
   });
   await page.goto("/");
-  const send=async()=>{
+  const send=async(approve=false)=>{
     await page.getByRole("textbox",{name:"Your health question"}).fill("What is anemia?");
     await page.getByRole("button",{name:"Send question"}).click();
+    if(approve) await page.getByRole('button',{name:'Agree & send',exact:true}).click();
     await expect(page.locator(".answer-body h3").last()).toContainText("Synthetic heading");
   };
-  await expect(page.getByText("Sending with AI shares",{exact:false})).toBeVisible();
-  await send();
+  await expect(page.getByRole('region',{name:'AI sharing permission'})).toHaveCount(0);
+  await send(true);
   expect(prompts).toBe(0);
   await expect(page.locator(".answer-body li")).toHaveCount(2);
   await expect(page.locator(".answer-body")).not.toContainText("Sources: 139");
@@ -198,7 +200,26 @@ test("typing a question sends nothing until the AI action is submitted",async({p
   page.on("dialog",d=>d.dismiss());
   await page.goto("/");
   await page.getByRole("textbox",{name:"Your health question"}).fill("What is anemia?");
-  await expect(page.getByText("Sending with AI shares",{exact:false})).toBeVisible();
+  await expect(page.getByRole('region',{name:'AI sharing permission'})).toHaveCount(0);
   await expect(page.getByRole("textbox",{name:"Your health question"})).toHaveValue("What is anemia?");
   expect(sent).toBe(false);
+});
+
+test('first AI submission waits for permission and supports cancellation',async({page})=>{
+  let sent=0;
+  await page.route('**/chat',r=>{sent++;return r.fulfill({json:{answer:'Synthetic answer',mode:'SYNTHETIC FIXTURE',sources:[]}});});
+  await page.goto('/');
+  await page.getByRole('textbox',{name:'Your health question'}).fill('Synthetic question');
+  await page.getByRole('button',{name:'Send question'}).click();
+  await expect(page.getByRole('region',{name:'AI sharing permission'})).toBeVisible();
+  expect(sent).toBe(0);
+  await page.getByRole('button',{name:'Cancel',exact:true}).click();
+  await expect(page.getByRole('region',{name:'AI sharing permission'})).toHaveCount(0);
+  expect(sent).toBe(0);
+  await expect(page.getByRole('textbox',{name:'Your health question'})).toHaveValue('Synthetic question');
+  await page.getByRole('button',{name:'Send question'}).click();
+  await page.getByRole('button',{name:'Agree & send',exact:true}).click();
+  await expect(page.locator('.answer-body')).toContainText('Synthetic answer');
+  expect(sent).toBe(1);
+  expect(await page.evaluate(()=>localStorage.getItem('medibot-ai-permission-v1'))).toBe('granted');
 });

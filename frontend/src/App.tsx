@@ -90,6 +90,9 @@ export default function App() {
   const [consent, setConsent] = useState(rememberedAIPermission),
     [showPrivacy, setShowPrivacy] = useState(false),
     [source, setSource] = useState<Source | null>(null);
+  const consentGranted = useRef(consent);
+  const pendingAIAction = useRef<(() => void) | null>(null);
+  const [showAIConsent, setShowAIConsent] = useState(false);
   const [menu, setMenu] = useState(false),
     [install, setInstall] = useState<any>(null),
     [audioNotice, setAudioNotice] = useState("");
@@ -102,6 +105,7 @@ export default function App() {
   const [conversationId,setConversationId]=useState<string|null>(null);
   const [historyRevision,setHistoryRevision]=useState(0);
   useEffect(()=>{
+    pendingAIAction.current=null;setShowAIConsent(false);
     setChat([]);setConversationId(null);setFile(null);setRows([]);setReportResult(null);setReportOverview(null);setSkinResult(null);setSymptoms('');
   },[account?.id]);
   const [reportOverview, setReportOverview] = useState<Answer | null>(null);
@@ -181,6 +185,8 @@ export default function App() {
     else dialog.current?.close();
   }, [source, showPrivacy]);
   const go = (p: Page) => {
+    pendingAIAction.current = null;
+    setShowAIConsent(false);
     window.speechSynthesis?.cancel();
     setPage(p);
     setMenu(false);
@@ -226,14 +232,14 @@ export default function App() {
       setBusy(false);
     }
   };
-  const requireAI = () => {
-    if (consent) return true;
-    setConsent(true);
-    try { localStorage.setItem(AI_PERMISSION_KEY, "granted"); } catch { /* Session permission still works. */ }
-    return true;
+  const requireAI = (action: () => void) => {
+    if (consentGranted.current) return true;
+    pendingAIAction.current = action;
+    setShowAIConsent(true);
+    return false;
   };
   const ask = (text = question) => {
-    if (!text.trim() || busy || !authReady || !requireAI()) return;
+    if (!text.trim() || busy || !authReady || !requireAI(() => ask(text))) return;
     setPage("chat");
     const history = chat
       .slice(-8)
@@ -289,7 +295,7 @@ export default function App() {
       if (!file) return;
       const data = new FormData();
       data.append("file", file);
-      if (file.type !== "application/pdf" && !requireAI()) return;
+      if (file.type !== "application/pdf" && !requireAI(extract)) return;
       data.append("consent", String(consent || file.type !== "application/pdf"));
       const result = await request<{
         rows: Row[];
@@ -302,7 +308,7 @@ export default function App() {
     });
   const explain = () =>
     run(async () => {
-      if (!requireAI()) return;
+      if (!requireAI(explain)) return;
       const result = await request<{
         rows: Row[];
         notice: string;
@@ -320,7 +326,7 @@ export default function App() {
       data.append("file", file);
       data.append("symptoms", symptoms);
       data.append("language", language);
-      if (!requireAI()) return;
+      if (!requireAI(analyzeSkin)) return;
       data.append("consent", "true");
       data.append("book_consent", "true");
       setSkinResult(await request<Answer>("/skin", data));
@@ -430,12 +436,16 @@ export default function App() {
       )}
     </div>
   );
-  const consentBox = <div className="ai-inline-privacy">
-    {!consent && <p className="small-muted" id="ai-sharing-note">Sending with AI shares your question/recent chat, photo or reviewed values and source excerpts with Groq.</p>}
-    <button className="text-button ai-settings-link" onClick={() => setShowPrivacy(true)}>Privacy & AI settings</button>
-  </div>;
+  const consentBox = showAIConsent && <section className="sharing-confirmation" aria-label="AI sharing permission">
+    <p>Your submitted question/recent chat, photo or reviewed values, plus relevant source excerpts, will be sent to Groq AI.</p>
+    <div><button className="button primary" onClick={()=>{
+      consentGranted.current=true;setConsent(true);setShowAIConsent(false);
+      try {localStorage.setItem(AI_PERMISSION_KEY,'granted');} catch { /* Use session permission. */ }
+      const action=pendingAIAction.current;pendingAIAction.current=null;action?.();
+    }}>Agree & send</button><button className="text-button" onClick={()=>{pendingAIAction.current=null;setShowAIConsent(false);}}>Cancel</button><button className="text-button" onClick={()=>setShowPrivacy(true)}>Details</button></div>
+  </section>;
   return (
-    <div className="app-shell">
+    <div className="app-shell minimal-ui">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -509,16 +519,14 @@ export default function App() {
             </button>
             <a className="medical-brand" href="#" onClick={e=>{e.preventDefault();go('chat');}} aria-label="Medibot home">
               <span className="medical-brand-icon"><HeartPulse size={25}/></span>
-              <span>medibot<span className="medical-brand-caption">HEALTH, EXPLAINED</span></span>
+              <span>medibot<span className="medical-brand-caption">AI assistant · Not a doctor</span></span>
             </a>
           </div>
           <div className="top-actions">
             <AccountPanel onUser={setAccount} onReady={setAuthReady} revision={historyRevision}
               onOpen={(id,messages)=>{setPage('chat');setConversationId(id);setChat(messages);setError('');}}
               onDeleted={(id)=>{if(!id||id===conversationId){setChat([]);setConversationId(null);}setHistoryRevision(r=>r+1);}}/>
-            <span className="ai-badge">
-              <span className="status-dot" /> AI health assistant
-            </span>
+            <button className="icon-button privacy-trigger" aria-label="Privacy & AI settings" title="Privacy & AI settings" onClick={()=>setShowPrivacy(true)}><ShieldCheck size={19}/></button>
             <label className="language-switch">
               <Languages size={16} />
               <span className="sr-only">Answer language</span>
@@ -729,24 +737,12 @@ export default function App() {
                 <h1 ref={heading} tabIndex={-1}>
                   {pages.find((p) => p.id === page)?.label}
                 </h1>
-                <p>
-                  {page === "chat"
-                    ? "Health information, made clear."
-                    : page === "report"
-                      ? "Upload. Review your values. Understand your results."
-                      : page === "skin"
-                        ? "Understand a visible concern with a photo and a little context."
-                        : "Explore clinics and hospitals near you."}
-                </p>
               </div>
               {page === "chat" && (
                 <div className={`workspace chat-workspace ${!chat.length ? 'is-empty' : ''}`}>
                   <div className="workspace-toolbar">
                     <span>
-                      <span className="status-dot" />
-                      {health
-                        ? health.chat_ai ? "AI explanations" : "AI service unavailable · source reading"
-                        : status.startsWith('Service unavailable') ? 'Connection unavailable' : 'Connecting…'}
+                      {!health ? status : !health.chat_ai ? 'AI unavailable · source reading' : ''}
                     </span>
                     <button
                       className="text-button"
@@ -765,18 +761,14 @@ export default function App() {
                         <span className="empty-icon">
                           <HeartPulse size={34} strokeWidth={1.5}/>
                         </span>
-                        <span className="chat-welcome-label">YOUR AI HEALTH COMPANION</span>
-                        <h2>A clearer picture of your health.</h2>
-                        <p>Ask in your own words. Start with a question below.</p>
                         <div className="suggestions">
                           {[
-                            {question:"What is anemia?",label:"Understand a condition",icon:HeartPulse},
-                            {question:"What is diabetes?",label:"Learn about blood sugar",icon:Activity},
-                            {question:"Why do we get a fever?",label:"Explore a symptom",icon:CircleHelp},
-                          ].map(({question:q,label,icon:Icon}) => (
+                            {question:"What is anemia?"},
+                            {question:"What is diabetes?"},
+                            {question:"Why do we get a fever?"},
+                          ].map(({question:q}) => (
                             <button onClick={() => ask(q)} key={q} aria-label={q}>
-                              <Icon size={20} strokeWidth={1.6}/>
-                              <span><small>{label}</small>{q}</span>
+                              <span>{q}</span>
                               <ArrowRight size={15} />
                             </button>
                           ))}
@@ -842,7 +834,6 @@ export default function App() {
                         disabled={busy || !authReady || !question.trim()}
                         aria-label="Send question with AI"
                         title="Send with AI"
-                        aria-describedby={!consent ? "ai-sharing-note" : undefined}
                       >
                         <ArrowUp size={22} />
                       </button>
@@ -860,7 +851,7 @@ export default function App() {
                 <div className="flow-grid">
                   <section className="workspace flow-main">
                     <div className="step-label">
-                      <span>1</span> Upload or enter your values
+                      Blood report
                     </div>
                     {uploader()}
                     <div className="upload-actions">
@@ -1063,20 +1054,6 @@ export default function App() {
                       </section>
                     )}
                   </section>
-                  <aside className="info-panel">
-                    <span className="panel-icon">
-                      <ShieldCheck size={24} />
-                    </span>
-                    <h3>Before you upload</h3>
-                    <ul>
-                      <li>Cover your name and identifying details.</li>
-                      <li>Use a clear photo or the original PDF.</li>
-                      <li>Check extracted values against your report.</li>
-                    </ul>
-                    <p className="small-muted">
-                      Compared against your report’s printed ranges. An abnormal value alone is not a diagnosis. Reports aren’t saved.
-                    </p>
-                  </aside>
                 </div>
               )}
               {page === "skin" && (
@@ -1121,32 +1098,7 @@ export default function App() {
                       <ImagePlus size={17} /> Explain photo with AI
                     </button>
                     {skinResult && answerCard(skinResult, skinLanguage)}
-                    <div className="divider" />
-                    <h3>Related information</h3>
-                    <div className="suggestions">
-                      <button onClick={() => ask("What are burns?")}>
-                        Read about burns <ArrowRight size={14} />
-                      </button>
-                      <button onClick={() => ask("What are rashes?")}>
-                        Read about rashes <ArrowRight size={14} />
-                      </button>
-                    </div>
                   </section>
-                  <aside className="info-panel">
-                    <span className="panel-icon">
-                      <Heart size={24} />
-                    </span>
-                    <h3>A photo is one part of the picture</h3>
-                    <p>
-                      Photos cannot confirm a diagnosis. Lighting and image quality can affect the description.
-                    </p>
-                    <p>
-                      Seriously unwell or concerned about an injury? Seek human care rather than waiting for an AI response.
-                    </p>
-                    <button className="text-button" onClick={() => go("care")}>
-                      Find human care <ArrowRight size={16} />
-                    </button>
-                  </aside>
                 </div>
               )}
               {page === "care" && <CareFinder />}
@@ -1186,23 +1138,6 @@ export default function App() {
               </button>
             </div>
           )}
-          <footer className="page-footer">
-            <div>
-              <Activity size={15} />
-              <span>
-                AI health information · Not a doctor
-              </span>
-            </div>
-            <span title={status} className="connection">
-              <span className={`status-dot ${health ? "" : "offline"}`} />
-              {health
-                ? `${health.topics.toLocaleString()} approved topics`
-                : status}
-            </span>
-            <p>
-              MedlinePlus · National Library of Medicine. No affiliation or endorsement.
-            </p>
-          </footer>
         </main>
         <nav className="mobile-bottom" aria-label="Quick navigation">
           {pages.slice(1).map((p) => (
@@ -1329,7 +1264,7 @@ export default function App() {
             <p>
               Recent messages and upload previews live in this tab’s memory, not
               local storage. Refresh or clear the conversation to remove them. Only the AI permission preference is saved across refreshes.
-              The backend does not save reports or conversations.
+              Reports and photos are not saved. Signed-in users can opt in to saving chat history in MongoDB and delete it in account settings.
             </p>
             <h3>When another service is involved</h3>
             <p>
@@ -1374,7 +1309,7 @@ export default function App() {
             <button
               className="button secondary"
               onClick={() => {
-                setConsent(false);
+                setConsent(false);consentGranted.current=false;pendingAIAction.current=null;setShowAIConsent(false);
                 try { localStorage.removeItem(AI_PERMISSION_KEY); } catch { /* Session permission is still cleared. */ }
                 setShowPrivacy(false);
               }}

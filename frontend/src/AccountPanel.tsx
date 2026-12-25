@@ -86,7 +86,6 @@ export default function AccountPanel({onUser,onOpen,onDeleted,onReady,revision}:
             <div className="history-list">{items.map(item=><article key={item.id}><button className="history-open" disabled={busy} onClick={()=>perform(async()=>{const r=await request<{messages:SavedMessage[]}>('/history/'+item.id);onOpen(item.id,r.messages);setOpen(false);})}><strong>{item.title}</strong><span>{new Date(item.updated_at).toLocaleDateString()}</span></button><button className="history-delete" aria-label={'Delete conversation '+item.title} disabled={busy} onClick={()=>setConfirmDelete(item.id)}><Trash2 size={16}/></button>{confirmDelete===item.id&&<div className="history-confirm"><span>Delete this conversation?</span><button onClick={()=>perform(async()=>{await request('/history/'+item.id+'/delete',{});onDeleted(item.id);await loadHistory();setConfirmDelete(null);})}>Delete</button><button onClick={()=>setConfirmDelete(null)}>Cancel</button></div>}</article>)}</div>
             {!!items.length&&<div className="account-danger">{confirmDelete==='all'?<div className="history-confirm"><span>Delete all saved chats permanently?</span><button disabled={busy} onClick={()=>perform(async()=>{await request('/history/delete-all',{});onDeleted();await loadHistory();setConfirmDelete(null);})}>Delete all</button><button onClick={()=>setConfirmDelete(null)}>Cancel</button></div>:<button className="text-button" onClick={()=>setConfirmDelete('all')}>Delete all history</button>}</div>}
           </>:<>
-            <p className="account-intro">{mode==='register'?'Save your conversations. Verify your email to get started.':mode==='forgot'?'Enter your email to request a reset link.':mode==='verify'?'Confirm your email to continue.':mode==='reset'?'Choose a unique passphrase of at least 12 characters.':'Sign in to your saved conversations.'}</p>
             <form className="account-form" onSubmit={submit}>
               {mode==='register'&&<label>Display name<input value={name} onChange={e=>setName(e.target.value)} required minLength={1} maxLength={80} autoComplete="name"/></label>}
               {['login','register','forgot'].includes(mode)&&<label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required maxLength={254} autoComplete="email" inputMode="email"/></label>}
@@ -98,7 +97,7 @@ export default function AccountPanel({onUser,onOpen,onDeleted,onReady,revision}:
             {mode!=='login'&&<button className="text-button" onClick={()=>changeMode('login')}><ChevronLeft size={15}/>Back to sign in</button>}
           </>}
         </>}
-        <p className="account-privacy"><ShieldCheck size={13}/><span>Reports and photos aren’t saved. <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a> · <a href="/terms.html" target="_blank" rel="noopener noreferrer">Terms</a></span></p>
+        <p className="account-privacy"><a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a><a href="/terms.html" target="_blank" rel="noopener noreferrer">Terms</a></p>
       </div>
     </dialog>
   </>;

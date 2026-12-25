@@ -124,13 +124,6 @@ export default function CareFinder() {
   };
   return (
     <section className="care-finder workspace flow-main">
-      <div className="care-search-heading">
-        <MapPin />
-        <div>
-          <h2>Nearby clinics & hospitals</h2>
-          <p>Search by concern and location.</p>
-        </div>
-      </div>
       <label className="field-label" htmlFor="care-problem">
         What do you need help with?
       </label>
@@ -161,13 +154,9 @@ export default function CareFinder() {
             ))}
         </div>
       )}
-      {problem && (
+      {problem && /(emergen|fracture|injur)/i.test(problem) && (
         <p className="notice">
-          {/(emergen|fracture|injur)/i.test(problem)
-            ? "For a serious injury or emergency, seek urgent human care. Nearby hospitals are listed below; treatment availability must be confirmed."
-            : /dental/i.test(problem)
-              ? "Consider a dental clinic; confirm the service directly."
-              : "A general clinic or hospital can be a starting point. Listed places are nearby options, not verified treatment matches."}
+          For a serious injury or emergency, seek urgent human care.
         </p>
       )}
       <div className="care-location">
@@ -269,10 +258,7 @@ export default function CareFinder() {
       >
         {error ? `Open nearby ${careCategory === "dental" ? "dentists" : careCategory === "hospital" ? "hospitals" : "clinics"} in Google Maps` : "Search Google Maps instead"} <ArrowRight size={15} />
       </a>
-      <p className="small-muted">
-        {provider === "osm" && "© OpenStreetMap contributors. "}Confirm services, hours and availability with the facility.
-      </p>
-      <p className="small-muted"><a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a> · <a href="/terms.html" target="_blank" rel="noopener noreferrer">Terms</a></p>
+      {provider === "osm" && <p className="small-muted">© OpenStreetMap contributors</p>}
     </section>
   );
 }
