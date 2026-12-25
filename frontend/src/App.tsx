@@ -735,6 +735,7 @@ export default function App() {
                         : "THE NEXT STEP IS HUMAN"}
                 </div>
                 <h1 ref={heading} tabIndex={-1}>
+                  <span className="page-title-icon" aria-hidden="true">{page==='chat'?<MessageCircle size={21}/>:page==='report'?<FileText size={21}/>:page==='skin'?<ImagePlus size={21}/>:<MapPin size={21}/>}</span>
                   {pages.find((p) => p.id === page)?.label}
                 </h1>
               </div>
@@ -763,11 +764,12 @@ export default function App() {
                         </span>
                         <div className="suggestions">
                           {[
-                            {question:"What is anemia?"},
-                            {question:"What is diabetes?"},
-                            {question:"Why do we get a fever?"},
-                          ].map(({question:q}) => (
+                            {question:"What is anemia?",icon:HeartPulse},
+                            {question:"What is diabetes?",icon:Activity},
+                            {question:"Why do we get a fever?",icon:CircleHelp},
+                          ].map(({question:q,icon:Icon}) => (
                             <button onClick={() => ask(q)} key={q} aria-label={q}>
+                              <Icon size={21} strokeWidth={1.6}/>
                               <span>{q}</span>
                               <ArrowRight size={15} />
                             </button>
@@ -1072,7 +1074,9 @@ export default function App() {
                         </div>
                       </div>
                     )}
+                    <div className="photo-fields">
                     {uploader(true)}
+                    <div className="photo-input">
                     <label className="field-label" htmlFor="symptoms">
                       What have you noticed?
                     </label>
@@ -1097,6 +1101,8 @@ export default function App() {
                     >
                       <ImagePlus size={17} /> Explain photo with AI
                     </button>
+                    </div>
+                    </div>
                     {skinResult && answerCard(skinResult, skinLanguage)}
                   </section>
                 </div>

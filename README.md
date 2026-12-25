@@ -104,7 +104,7 @@ The named Gale Volume 1 PDF can now be indexed as a **private local reference**,
 
 Typing a question, choosing a file or opening a tab sends **no external AI request**. A first submission waits for the inline sharing confirmation; cancellation leaves the question unsent. Later AI actions use the remembered permission. Backend PDF parsing and deterministic comparisons do not require external-AI consent. Only the AI permission preference is stored in local storage. Guest chats, reports and photos remain tab-local; verified users can separately opt in to MongoDB chat history. The shield icon in the header opens **Privacy & AI settings**, including **Forget AI permission**. This clears permission and requires confirmation on the next AI submission. No native confirmation popup or persistent sharing banner is shown. Provider outages/free-limit errors remain visible; no analysis is fabricated.
 
-The frontend uses a minimal white medical theme with underline tabs, full-width report/photo forms and source details on demand. Repeated instruction panels, page subtitles and the informational footer are removed. AI identity remains in the compact brand caption; source citations remain attached to answers.
+The frontend uses a restrained medical theme with boxed navigation, matching workspace cards, a separate chat composer, grouped upload/location controls and source details on demand. Photo upload and symptoms appear side by side on larger screens and stack on mobile. Repeated instruction panels, page subtitles and the informational footer are removed. AI identity remains in the compact brand caption; source citations remain attached to answers.
 
 ## Environment variables
 

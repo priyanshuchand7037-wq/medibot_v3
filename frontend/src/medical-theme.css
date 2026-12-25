@@ -4,11 +4,11 @@
   --teal: #087a73;
   --muted: #596f78;
   --line: #dce8e9;
-  --warm: #ffffff;
+  --warm: #f3f7f7;
   color: #294b56;
   background: var(--warm);
 }
-.app-shell { background: #fff; }
+.app-shell { background: radial-gradient(ellipse at 100% 0, #e5f1ec, transparent 48%), #f3f7f7; }
 h1, h2, h3 { color: var(--navy); }
 a, .text-button, .inline-link { color: #08736c; }
 button, a, input, textarea, select { transition: background-color .16s, border-color .16s, box-shadow .16s; }
@@ -37,41 +37,41 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .account-trigger:hover { background: #edf7f4; border-color: #87b8af; }
 .primary-tabs {
   max-width: 1040px;
-  margin: 0 auto;
-  padding: 0;
-  gap: 24px;
-  border: 0;
-  border-bottom: 1px solid #e5ebeb;
-  border-radius: 0;
+  margin: 24px auto 0;
+  padding: 6px;
+  gap: 6px;
+  border: 1px solid #dce6e4;
+  border-radius: 13px;
   background: #fff;
-  box-shadow: none;
+  box-shadow: 0 3px 10px #224c4610;
 }
-.primary-tabs button { flex: 0 1 auto; min-height: 60px; padding: 12px 4px; color: #63777c; font-size: 13px; font-weight: 500; border-radius: 0; border-bottom: 2px solid transparent; }
-.primary-tabs button:hover:not(.active) { background: transparent; color: #126e68; border-bottom-color: #c8dad5; }
-.primary-tabs button.active { background: transparent; box-shadow: none; border-bottom-color: #08776b; color: #075f58; }
+.primary-tabs button { flex: 1; min-height: 50px; padding: 12px; color: #567278; font-size: 13px; font-weight: 500; border-radius: 8px; border: 1px solid transparent; }
+.primary-tabs button:hover:not(.active) { background: #f4f8f6; color: #126e68; border-color: #deebe5; }
+.primary-tabs button.active { background: #e6f3ec; box-shadow: 0 1px 3px #174c3910; border-color: #c9e2d6; color: #076457; }
 main { max-width: 1096px; padding: 32px 28px 28px; }
 .page-heading { margin: 0 0 24px; }
-.page-heading h1 { font-size: 24px; font-weight: 500; letter-spacing: -.6px; margin: 0; }
+.page-heading h1 { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 500; letter-spacing: -.6px; margin: 0; }
+.page-title-icon { display: grid; place-items: center; width: 42px; height: 42px; background: #fff; border: 1px solid #d8e6e1; border-radius: 11px; color: #1b7a6c; box-shadow: 0 2px 6px #284b4206; }
 .page-heading p { color: #59717b; font-size: 14px; margin: 0; }
-.workspace { border: 1px solid #e0e8e8; border-radius: 10px; box-shadow: none; background: #fff; }
-.chat-workspace { max-width: none; border: 0; border-radius: 0; overflow: visible; }
-.workspace-toolbar { background: #fff; border: 0; padding: 0; min-height: 38px; color: #587176; font-size: 12px; }
+.workspace { border: 1px solid #d8e5e2; border-radius: 16px; box-shadow: 0 8px 28px #20473d08; background: #fff; }
+.chat-workspace { max-width: none; border: 1px solid #d8e5e2; border-radius: 16px; overflow: hidden; }
+.workspace-toolbar { background: #fbfdfc; border-bottom: 1px solid #e2ece7; padding: 10px 24px; min-height: 58px; color: #587176; font-size: 12px; }
 .workspace-toolbar .text-button { color: #32716d; font-size: 12px; }
-.chat-log { min-height: 40vh; max-height: 60vh; padding: 24px 0; scrollbar-color: #c6d9d8 transparent; scrollbar-width: thin; }
-.chat-empty { max-width: 720px; padding: 40px 0; min-height: 34vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.empty-icon { width: 50px; height: 50px; border: 0; border-radius: 0; background: none; color: #7daaa1; margin-bottom: 12px; box-shadow: none; }
+.chat-log { min-height: 35vh; max-height: 56vh; padding: 24px; scrollbar-color: #c6d9d8 transparent; scrollbar-width: thin; }
+.chat-empty { max-width: 800px; padding: 26px 0; min-height: 30vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.empty-icon { width: 64px; height: 64px; border: 1px solid #d9eae0; border-radius: 19px; background: #eff8f2; color: #308978; margin-bottom: 22px; box-shadow: 0 0 0 8px #f9fcfa; }
 .chat-welcome-label { display: block; color: #4b7777; font-size: 10px; font-weight: 600; letter-spacing: 1.6px; margin: 22px 0 10px; }
 .chat-empty h2 { font-size: clamp(24px, 2.6vw, 31px); letter-spacing: -.9px; font-weight: 500; margin-bottom: 10px; }
 .chat-empty p { font-size: 14px; color: #627981; margin-bottom: 0; }
-.chat-empty .suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; }
-.chat-empty .suggestions button { display: flex; align-items: center; gap: 15px; text-align: left; border: 1px solid #dfe7e5; background: #fff; padding: 11px 14px; border-radius: 7px; color: #3d5c61; min-height: 44px; font-size: 12px; line-height: 1.5; }
+.chat-empty .suggestions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); justify-content: center; width: 100%; gap: 12px; margin-top: 15px; }
+.chat-empty .suggestions button { display: flex; align-items: center; gap: 13px; text-align: left; border: 1px solid #dde8e3; background: #fcfefd; padding: 20px 16px; border-radius: 11px; color: #315952; min-height: 84px; font-size: 13px; line-height: 1.5; box-shadow: 0 2px 6px #254f4105; }
 .chat-empty .suggestions button > svg:first-child { margin-top: 3px; color: #238579; }
 .chat-empty .suggestions button > svg:last-child { margin: auto 0 auto auto; width: 14px; color: #6d8b8b; }
 .chat-empty .suggestions button span { display: flex; flex: 1; flex-direction: column; gap: 7px; text-align: left; }
 .chat-empty .suggestions button small { color: #526f73; font-size: 10px; font-weight: 400; }
 .chat-empty .suggestions button:hover { background: #f6faf8; border-color: #88b8ae; box-shadow: none; }
-.composer-area { background: #fff; border: 0; padding: 18px 0 0; max-width: 850px; margin: 0 auto; }
-.composer { border: 1px solid #cdddda; background: #fff; border-radius: 10px; padding: 10px; box-shadow: 0 3px 12px #183b3906; }
+.composer-area { background: #fbfdfc; border-top: 1px solid #e2ece7; padding: 20px 24px; max-width: none; margin: 0; }
+.composer { border: 1px solid #cdddda; background: #fff; border-radius: 11px; padding: 10px; box-shadow: 0 2px 6px #183b3905; }
 .composer:focus-within { border-color: #1e9284; box-shadow: 0 0 0 3px #0c8b7510; }
 .composer textarea { font-size: 14px; color: #294d57; padding: 10px; min-height: 60px; }
 .send-button, .button.primary { background: #08776c; color: #fff; box-shadow: none; }
@@ -91,8 +91,15 @@ main { max-width: 1096px; padding: 32px 28px 28px; }
 .answer-body h3, .answer-body h4 { color: #116e68; }
 .source-chip { min-height: 40px; background: #f0f7f3; border-color: #d6e8de; color: #35694e; }
 .suggestions button { border-color: #d8e5e4; background: #f8fbfa; color: #315e63; min-height: 44px; border-radius: 9px; }
-.flow-grid { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 850px; margin: 0 auto; }
+.flow-grid { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: none; margin: 0 auto; }
 .flow-main { padding: 28px; }
+.upload-actions { border: 1px solid #e2ebe6; background: #f8fbf9; padding: 14px 16px; border-radius: 10px; }
+.photo-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+.photo-fields > .upload-area { margin: 0; display: flex; flex-direction: column; justify-content: center; }
+.photo-input { border: 1px solid #e0e9e5; border-radius: 12px; padding: 22px; background: #fbfdfc; min-width: 0; }
+.photo-input .field-label { margin: 0 0 14px; }
+.photo-input textarea { display: block; min-height: 140px; margin-bottom: 18px; font-size: 14px; background: #fff; }
+.photo-input .button { width: 100%; justify-content: center; }
 .step-label { color: #365c63; font-size: 14px; font-weight: 500; margin-bottom: 18px; }
 .step-label > span { background: #e6f3ed; color: #126e5f; border: 1px solid #c9e4d8; }
 .upload-area { border: 1px dashed #b7ceca; border-radius: 8px; background: #fcfefd; }
@@ -123,7 +130,9 @@ main { max-width: 1096px; padding: 32px 28px 28px; }
 .service-notice p { color: #765f3b; font-size: 12px; }
 .field-label { font-size: 13px; font-weight: 500; color: #385e65; }
 .flow-main > textarea { background: #fafcfc; border-color: #cddfe0; font-size: 14px; }
-.care-finder { max-width: 850px; margin: 0 auto; }
+.care-finder { max-width: none; margin: 0 auto; }
+.care-finder > .field-label:first-child { margin-top: 0; }
+.care-location { background: #f8fbf9; border: 1px solid #e0e9e5; border-radius: 11px; padding: 0 16px 16px; margin-top: 18px; }
 .care-search-heading { gap: 14px; border-bottom: 1px solid #e3eded; padding-bottom: 22px; margin-bottom: 22px; }
 .care-search-heading > svg { color: #168174; background: #eaf5ef; padding: 12px; width: 50px; height: 50px; border-radius: 14px; }
 .care-search-heading h2 { font-size: 22px; }
@@ -215,17 +224,17 @@ main { max-width: 1096px; padding: 32px 28px 28px; }
   .account-trigger { min-width: 44px; min-height: 44px; padding: 9px; border-radius: 9px; }
   .install-button span { display: none; }
   .install-button { min-width: 36px; min-height: 44px; justify-content: center; }
-  .primary-tabs { position: sticky; top: 0; z-index: 15; margin: 0 14px; padding: 0; gap: 4px; border-radius: 0; background: #fffffff5; backdrop-filter: blur(16px); }
-  .primary-tabs button { flex: 1; min-height: 64px; font-size: 10px; gap: 5px; border-radius: 0; line-height: 1.35; padding: 8px 2px; }
+  .primary-tabs { position: sticky; top: 0; z-index: 15; margin: 12px 12px 0; padding: 4px; gap: 3px; border-radius: 12px; background: #fffffff5; backdrop-filter: blur(16px); }
+  .primary-tabs button { flex: 1; min-height: 60px; font-size: 10px; gap: 5px; border-radius: 8px; line-height: 1.35; padding: 8px 2px; }
   main { padding: 25px 14px 15px; }
   .page-heading { margin-bottom: 20px; }
   .page-heading h1 { font-size: 22px; }
   .page-heading p { font-size: 13px; }
-  .workspace { border-radius: 9px; }
-  .chat-workspace { border-radius: 0; }
-  .workspace-toolbar { padding: 0; min-height: 36px; font-size: 10px; }
+  .workspace { border-radius: 13px; }
+  .chat-workspace { border-radius: 13px; }
+  .workspace-toolbar { padding: 8px 16px; min-height: 52px; font-size: 10px; }
   .workspace-toolbar .text-button { font-size: 10px; gap: 4px; }
-  .chat-log { padding: 20px 0; min-height: 34vh; max-height: 56vh; }
+  .chat-log { padding: 20px 16px; min-height: 32vh; max-height: 56vh; }
   .chat-empty { padding: 8px 0; }
   .empty-icon { width: 61px; height: 61px; border-radius: 20px; }
   .chat-welcome-label { font-size: 8px; letter-spacing: 1.2px; margin: 20px 0 11px; }
@@ -236,14 +245,15 @@ main { max-width: 1096px; padding: 32px 28px 28px; }
   .chat-empty .suggestions button span { gap: 3px; }
   .chat-empty .suggestions button > svg:last-child { display: block; }
   .chat-empty .suggestions button small { font-size: 9px; }
-  .is-empty .chat-log { min-height: 0; max-height: none; padding: 20px 0; }
-  .is-empty .chat-empty { padding: 15px 0; min-height: 28vh; }
+  .is-empty .chat-log { min-height: 0; max-height: none; padding: 18px 16px; }
+  .is-empty .chat-empty { padding: 10px 0; min-height: 26vh; }
   .is-empty .empty-icon, .is-empty .chat-welcome-label { display: none; }
   .is-empty .chat-empty h2 { font-size: 23px; }
   .is-empty .chat-empty .suggestions { margin-top: 17px; }
-  .is-empty .chat-empty .suggestions button { min-height: 44px; padding: 10px 12px; }
+  .is-empty .chat-empty .suggestions { margin-top: 0; }
+  .is-empty .chat-empty .suggestions button { min-height: 58px; padding: 14px; border-radius: 9px; }
   .is-empty .chat-empty .suggestions button small { display: none; }
-  .composer-area { padding: 14px 0 0; }
+  .composer-area { padding: 14px 16px; }
   .composer { padding: 7px; gap: 4px; }
   .composer textarea { font-size: 13px; padding: 7px; min-height: 65px; }
   .ai-inline-privacy .small-muted { font-size: 10px; }
@@ -251,6 +261,11 @@ main { max-width: 1096px; padding: 32px 28px 28px; }
   .message.assistant > div { max-width: calc(100% - 41px); }
   .message-avatar { width: 30px; height: 30px; }
   .flow-main { padding: 20px 17px; }
+  .photo-fields { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .photo-input { padding: 18px 15px; }
+  .photo-input textarea { min-height: 115px; }
+  .upload-actions { padding: 12px; }
+  .page-title-icon { width: 36px; height: 36px; border-radius: 10px; }
   .upload-area label { padding: 25px 10px 20px; }
   .upload-area strong { font-size: 14px; }
   .upload-actions { gap: 10px 18px; }
